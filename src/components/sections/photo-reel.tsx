@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { X } from "lucide-react";
+import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useTheme } from "@/components/providers/theme-provider";
 import { photoReelCopy, photoReelItems } from "@/content/site-content";
@@ -151,13 +151,13 @@ export function PhotoReel() {
   return (
     <section
       aria-label="Photo highlights"
-      className="relative py-12 md:py-16 overflow-hidden"
+      className="relative overflow-hidden py-14 md:py-20"
     >
       <div className="container mx-auto px-4 max-w-6xl">
-        <div className="mb-6 md:mb-8">
+        <div className="mb-7 border-t border-foreground/20 pt-6 md:mb-9">
           <h2
             className={cn(
-              "font-playfair text-2xl md:text-3xl mb-2",
+              "font-cormorant text-4xl font-light md:text-5xl mb-2",
               theme === "night" ? "text-white" : "text-midnightNavy",
             )}
           >
@@ -171,7 +171,7 @@ export function PhotoReel() {
         ref={scrollContainerRef}
         className="overflow-x-auto scrollbar-hide scroll-smooth-x touch-pan-x"
       >
-        <ul className="flex gap-4 md:gap-6 px-4 md:px-8 pb-2 w-max min-w-full">
+        <ul className="flex w-max min-w-full gap-4 px-[max(1rem,calc((100vw-72rem)/2+1rem))] pb-2 md:gap-6">
           {photoReelItems.map((item, index) => (
             <li
               key={item.id}
@@ -179,15 +179,12 @@ export function PhotoReel() {
                 cardRefs.current[index] = node;
               }}
               className={cn(
-                "group relative shrink-0 w-[58vw] max-w-[270px] md:w-[22vw] md:max-w-[300px]",
-                "rounded-2xl overflow-hidden border shadow-xl snap-start",
-                "transition-transform transition-opacity duration-350 motion-reduce:transition-none",
+                "group relative shrink-0 w-[68vw] max-w-[320px] md:w-[22vw] md:max-w-[300px]",
+                "overflow-hidden border border-foreground/15 snap-start",
+                "transition-opacity duration-350 motion-reduce:transition-none",
                 index === activeIndex
-                  ? "scale-105 opacity-100 z-10 md:scale-100 md:opacity-100 md:z-auto"
-                  : "scale-90 opacity-55 md:scale-100 md:opacity-100",
-                theme === "night"
-                  ? "border-white/15 bg-white/5"
-                  : "border-white bg-white/90",
+                  ? "opacity-100"
+                  : "opacity-55 md:opacity-100",
               )}
             >
               <button
@@ -210,8 +207,8 @@ export function PhotoReel() {
                 </div>
                 <div
                   className={cn(
-                    "absolute left-3 bottom-3 px-3 py-1.5 rounded-full text-xs font-medium tracking-wide",
-                    theme === "night" ? "bg-black/45 text-white" : "bg-white/90 text-midnightNavy",
+                    "absolute inset-x-0 bottom-0 px-3 py-2 text-xs tracking-wide",
+                    theme === "night" ? "bg-black/65 text-white" : "bg-white/90 text-midnightNavy",
                   )}
                 >
                   {item.label}
@@ -225,7 +222,7 @@ export function PhotoReel() {
       <AnimatePresence>
         {selectedIndex !== null && (
           <motion.div
-            className="fixed inset-0 z-[120] bg-black/90 backdrop-blur-sm flex items-center justify-center p-4 md:p-8"
+            className="fixed inset-0 z-[120] bg-black/95 flex items-center justify-center p-4 md:p-8"
             role="dialog"
             aria-modal="true"
             aria-label="Fullscreen photo viewer"
@@ -238,7 +235,7 @@ export function PhotoReel() {
             <motion.button
               type="button"
               onClick={() => setSelectedIndex(null)}
-              className="absolute top-4 right-4 md:top-6 md:right-6 h-11 w-11 rounded-full bg-white/15 border border-white/30 text-white flex items-center justify-center hover:bg-white/25 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lilacHalo"
+              className="absolute top-4 right-4 md:top-6 md:right-6 h-11 w-11 bg-white/10 border border-white/30 text-white flex items-center justify-center hover:bg-white/20 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lilacHalo"
               aria-label="Close fullscreen photo"
               initial={{ opacity: 0, scale: 0.9 }}
               animate={{ opacity: 1, scale: 1 }}
@@ -247,6 +244,28 @@ export function PhotoReel() {
             >
               <X className="h-5 w-5" />
             </motion.button>
+            <button
+              type="button"
+              onClick={(event) => {
+                event.stopPropagation();
+                showPreviousPhoto();
+              }}
+              className="absolute left-3 top-1/2 z-20 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center border border-white/30 bg-black/45 text-white transition-colors hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lilacHalo md:left-6"
+              aria-label="Previous photo"
+            >
+              <ChevronLeft className="h-5 w-5" aria-hidden />
+            </button>
+            <button
+              type="button"
+              onClick={(event) => {
+                event.stopPropagation();
+                showNextPhoto();
+              }}
+              className="absolute right-3 top-1/2 z-20 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center border border-white/30 bg-black/45 text-white transition-colors hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lilacHalo md:right-6"
+              aria-label="Next photo"
+            >
+              <ChevronRight className="h-5 w-5" aria-hidden />
+            </button>
             <motion.div
               className="w-full h-full max-w-6xl max-h-[88vh] flex flex-col"
               onClick={(event) => event.stopPropagation()}
@@ -289,12 +308,15 @@ export function PhotoReel() {
                   </div>
 
                   <div className="relative flex-1 min-h-0">
+                    <span className="absolute inset-0 flex items-center justify-center text-sm text-white/55">
+                      Loading photograph…
+                    </span>
                     <Image
                       src={photoReelItems[selectedIndex].imageSrc}
                       alt={photoReelItems[selectedIndex].imageAlt}
                       fill
                       sizes="100vw"
-                      className="object-contain"
+                      className="z-10 object-contain"
                       priority
                     />
                   </div>
