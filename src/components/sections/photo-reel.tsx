@@ -151,10 +151,10 @@ export function PhotoReel() {
   return (
     <section
       aria-label="Photo highlights"
-      className="relative overflow-hidden py-14 md:py-20"
+      className="relative overflow-hidden pb-0 pt-16 md:pt-20"
     >
       <div className="container mx-auto px-4 max-w-6xl">
-        <div className="mb-7 border-t border-foreground/20 pt-6 md:mb-9">
+        <div className="mb-7 md:mb-9">
           <h2
             className={cn(
               "font-cormorant text-4xl font-light md:text-5xl mb-2",

@@ -4,9 +4,12 @@ import { collaborateTeaserCopy } from "@/content/site-content";
 
 export function CollaborateTeaser() {
   return (
-    <section id={collaborateTeaserCopy.id} className="py-12 md:py-14">
+    <section
+      id={collaborateTeaserCopy.id}
+      className="scroll-mt-20 pt-10 md:pt-12"
+    >
       <div className="container mx-auto max-w-6xl px-4">
-        <div className="grid gap-8 border-y border-foreground/20 py-10 md:grid-cols-[1fr_2fr] md:gap-12 md:py-14">
+        <div className="grid gap-8 border-t border-foreground/20 py-10 md:grid-cols-[1fr_2fr] md:gap-12 md:py-12">
           <p className="text-xs tracking-[0.14em] text-foreground/60">
             {collaborateTeaserCopy.subtitle}
           </p>

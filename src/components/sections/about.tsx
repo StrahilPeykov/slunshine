@@ -7,7 +7,7 @@ import {
 
 export function About() {
   return (
-    <section id="about" className="py-20 md:py-28">
+    <section id="about" className="scroll-mt-20 pb-0 pt-16 md:pt-20">
       <div className="container mx-auto max-w-6xl px-4">
         <header className="mb-12 grid gap-4 border-t border-foreground/20 pt-6 md:grid-cols-[1fr_2fr] md:gap-12">
           <p className="text-xs tracking-[0.14em] text-foreground/60">02 / ABOUT</p>

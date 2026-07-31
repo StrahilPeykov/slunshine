@@ -7,7 +7,7 @@ import {
 
 export function Lessons() {
   return (
-    <section id="lessons" className="pb-12 pt-20 md:pb-16 md:pt-28">
+    <section id="lessons" className="scroll-mt-20 pb-12 pt-16 md:pb-16 md:pt-20">
       <div className="container mx-auto max-w-6xl px-4">
         <header className="grid gap-4 border-t border-foreground/20 pt-6 md:grid-cols-[1fr_2fr] md:gap-12">
           <p className="text-xs tracking-[0.14em] text-foreground/60">03 / LESSONS</p>

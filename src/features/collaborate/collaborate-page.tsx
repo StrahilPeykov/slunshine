@@ -33,7 +33,7 @@ export function CollaboratePage() {
           </div>
         </header>
 
-        <div className="mt-20 grid gap-14 border-y border-foreground/20 py-12 md:grid-cols-2 md:gap-20">
+        <div className="mt-20 grid gap-14 border-t border-foreground/20 py-12 md:grid-cols-2 md:gap-20">
           <InfoList title={collaborateCopy.bringTitle} items={collaborateCopy.bring} />
           <InfoList
             title={collaborateCopy.lookingForTitle}
@@ -41,7 +41,7 @@ export function CollaboratePage() {
           />
         </div>
 
-        <section className="py-20">
+        <section className="pb-20 pt-12">
           <div className="mb-8 grid gap-3 md:grid-cols-[1fr_2fr] md:gap-12">
             <h2 className="font-cormorant text-4xl font-light md:text-5xl">
               {collaborateCopy.watchTitle}

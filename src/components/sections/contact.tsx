@@ -24,10 +24,10 @@ export function Contact() {
   ];
 
   return (
-    <section id="contact" className="py-16 md:py-20">
+    <section id="contact" className="scroll-mt-20 pb-16 pt-0 md:pb-20">
       <div className="container mx-auto max-w-6xl px-4">
-        <div className="grid gap-12 border-t border-foreground/20 pt-7 md:grid-cols-[0.8fr_1.2fr] md:gap-16 lg:gap-24">
-          <header>
+        <div className="grid gap-12 border-t border-foreground/20 md:grid-cols-[0.8fr_1.2fr] md:gap-16 lg:gap-24">
+          <header className="pt-7">
             <p className="text-xs tracking-[0.14em] text-foreground/60">
               04 / CONTACT
             </p>
@@ -37,12 +37,12 @@ export function Contact() {
             <p className="mt-6 max-w-md leading-7 text-foreground/70">
               {contactSectionCopy.description}
             </p>
-            <p className="mt-9 max-w-sm border-l border-foreground/30 pl-4 text-sm leading-6 text-foreground/60">
+            <p className="mt-8 max-w-sm text-sm leading-6 text-foreground/60">
               {contactCopy.responseNote}
             </p>
           </header>
 
-          <div className="border-t border-foreground/20">
+          <div>
             {options.map((option) => (
               <a
                 key={option.label}
