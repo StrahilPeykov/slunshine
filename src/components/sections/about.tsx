@@ -1,153 +1,76 @@
-"use client";
-
-import { motion } from "framer-motion";
 import Image from "next/image";
-import { useTheme } from "@/components/providers/theme-provider";
 import {
   aboutCurrentItems,
   aboutSectionCopy,
   aboutStoryParagraphs,
 } from "@/content/site-content";
-import { cn } from "@/lib/utils";
 
 export function About() {
-  const { theme } = useTheme();
-
   return (
-    <section id="about" className="py-20 md:py-32 relative">
-      <div className="container mx-auto px-4 max-w-6xl">
-        {/* Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-16"
-        >
-          <h2 className="font-cormorant text-[clamp(2.5rem,5vw,3.5rem)] font-light mb-4">
-            <span className={cn(
-              theme === "night" 
-                ? "text-white"
-                : "text-midnightNavy"
-            )}>
-              {aboutSectionCopy.title}
-            </span>
+    <section id="about" className="py-20 md:py-28">
+      <div className="container mx-auto max-w-6xl px-4">
+        <header className="mb-12 grid gap-4 border-t border-foreground/20 pt-6 md:grid-cols-[1fr_2fr] md:gap-12">
+          <p className="text-xs tracking-[0.14em] text-foreground/60">02 / ABOUT</p>
+          <h2 className="font-cormorant text-[clamp(3rem,6vw,5rem)] font-light leading-none">
+            {aboutSectionCopy.title}
           </h2>
-        </motion.div>
+        </header>
 
-        {/* Main Content */}
-        <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
-          {/* Left: Portrait */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
-            className="relative"
-          >
-            <div className="relative rounded-3xl overflow-hidden">
-              {/* Gradient overlay for styling */}
-              <div className={cn(
-                "absolute inset-0 z-10",
-                "bg-gradient-to-t from-black/20 via-transparent to-transparent"
-              )} />
-              
-              <Image
-                src="/images/gallery/portrait-3.webp"
-                alt="Alexandrina"
-                width={900}
-                height={1300}
-                className="w-full h-auto object-cover"
-              />
-              
-              {/* Decorative frame */}
-              <div className={cn(
-                "absolute inset-0 rounded-3xl border-2 z-20",
-                theme === "night" ? "border-white/10" : "border-black/10"
-              )} />
-            </div>
-            
-            {/* Decorative elements */}
-            <div className={cn(
-              "absolute -bottom-6 -right-6 w-32 h-32 rounded-full blur-3xl -z-10",
-              theme === "night" ? "bg-lilacHalo/30" : "bg-babyPink/45"
-            )} />
-            <div className={cn(
-              "absolute -top-6 -left-6 w-24 h-24 rounded-full blur-2xl -z-10",
-              theme === "night" ? "bg-lavaGlow/20" : "bg-aquaMist/20"
-            )} />
-          </motion.div>
+        <div className="grid gap-10 md:grid-cols-[1.15fr_0.85fr] md:gap-16">
+          <div className="relative aspect-[4/5] md:aspect-auto md:min-h-[46rem]">
+            <Image
+              src="/images/gallery/portrait-3.webp"
+              alt="Portrait of Alexandrina"
+              fill
+              sizes="(max-width: 768px) 100vw, 58vw"
+              className="object-cover"
+            />
+          </div>
 
-          {/* Right: Story */}
-          <motion.div
-            initial={{ opacity: 0, x: 20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-          >
-            <div className="space-y-6">
-              {/* Short excerpt (photo-forward layout) */}
-              {aboutStoryParagraphs.map((paragraph, index) => (
-                <p
-                  key={paragraph}
-                  className={cn(
-                    "leading-relaxed",
-                    index === 0 ? "text-base md:text-lg text-foreground/80" : "text-sm md:text-base text-foreground/70",
-                  )}
-                >
-                  {paragraph}
-                </p>
-              ))}
+          <div className="flex flex-col justify-center">
+            {aboutStoryParagraphs.map((paragraph, index) => (
+              <p
+                key={paragraph}
+                className={
+                  index === 0
+                    ? "font-cormorant text-3xl font-light leading-[1.25] md:text-4xl"
+                    : "mt-7 leading-7 text-foreground/70"
+                }
+              >
+                {paragraph}
+              </p>
+            ))}
 
-              <div className="grid grid-cols-2 gap-3">
-                <div className="relative aspect-[4/5] rounded-2xl overflow-hidden">
-                  <Image
-                    src="/images/gallery/portrait-1.webp"
-                    alt="Alexandrina portrait"
-                    fill
-                    className="object-cover"
-                  />
-                </div>
-                <div className="relative aspect-[4/5] rounded-2xl overflow-hidden">
-                  <Image
-                    src="/images/gallery/portrait-2.webp"
-                    alt="Alexandrina portrait"
-                    fill
-                    className="object-cover"
-                  />
-                </div>
-              </div>
-            </div>
-
-            {/* Current Focus */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: 0.3 }}
-              className={cn(
-                "mt-10 p-6 rounded-2xl",
-                theme === "night" 
-                  ? "bg-gradient-to-br from-white/5 to-white/10 border border-white/10"
-                  : "bg-gradient-to-br from-babyPink/20 to-coral/10 border border-babyPink/50"
-              )}
-            >
-              <h3 className="font-playfair text-xl mb-3">Currently</h3>
-              <ul className="space-y-2 text-foreground/70">
+            <div className="mt-10 border-t border-foreground/20 pt-5">
+              <h3 className="text-sm font-medium">Right now</h3>
+              <ul className="mt-4 list-disc space-y-3 pl-5 text-foreground/70">
                 {aboutCurrentItems.map((item) => (
-                  <li key={item} className="flex items-start gap-2">
-                    <span
-                      className={cn(
-                        "w-1.5 h-1.5 rounded-full mt-1.5 flex-shrink-0",
-                        theme === "night" ? "bg-lilacHalo" : "bg-babyPink",
-                      )}
-                    />
-                    <span>{item}</span>
-                  </li>
+                  <li key={item}>{item}</li>
                 ))}
               </ul>
-            </motion.div>
-          </motion.div>
+            </div>
+
+            <div className="mt-10 grid grid-cols-2 gap-3">
+              <div className="relative aspect-[4/5]">
+                <Image
+                  src="/images/gallery/portrait-1.webp"
+                  alt="Alexandrina in rehearsal"
+                  fill
+                  sizes="(max-width: 768px) 50vw, 20vw"
+                  className="object-cover"
+                />
+              </div>
+              <div className="relative aspect-[4/5]">
+                <Image
+                  src="/images/gallery/portrait-2.webp"
+                  alt="Alexandrina outdoors"
+                  fill
+                  sizes="(max-width: 768px) 50vw, 20vw"
+                  className="object-cover"
+                />
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>

@@ -1,30 +1,15 @@
 "use client";
 
 import { motion, useReducedMotion } from "framer-motion";
+import { ArrowDown, Play } from "lucide-react";
 import Image from "next/image";
 import { useRef } from "react";
 import { SocialLinks } from "@/components/common/social-links";
-import { useTheme } from "@/components/providers/theme-provider";
 import { heroCopy } from "@/content/site-content";
-import { cn } from "@/lib/utils";
-import { ArrowDown, Play } from "lucide-react";
-
-const INK_PARTICLES = [
-  { left: "12%", top: "24%", delay: 0, duration: 4.1 },
-  { left: "22%", top: "33%", delay: 0.9, duration: 4.8 },
-  { left: "39%", top: "20%", delay: 1.5, duration: 4.3 },
-  { left: "58%", top: "29%", delay: 0.3, duration: 5.2 },
-  { left: "67%", top: "21%", delay: 1.2, duration: 4.6 },
-  { left: "76%", top: "38%", delay: 0.7, duration: 5.4 },
-  { left: "83%", top: "18%", delay: 0.1, duration: 4.9 },
-  { left: "48%", top: "44%", delay: 1.8, duration: 5.1 },
-];
 
 export function Hero() {
-  const { theme } = useTheme();
   const prefersReducedMotion = useReducedMotion();
   const sectionRef = useRef<HTMLElement>(null);
-  const isNight = theme === "night";
 
   const scrollToNextSection = () => {
     const next = sectionRef.current?.nextElementSibling;
@@ -40,256 +25,78 @@ export function Hero() {
     <section
       ref={sectionRef}
       id="home"
-      className="relative isolate min-h-[100svh] overflow-hidden"
+      className="relative isolate min-h-[100svh] overflow-hidden bg-midnightNavy text-white"
     >
-      <div className="absolute inset-0 -z-20">
-        <Image
-          src="/images/hero-church.webp"
-          alt="Alexandrina performing on harp"
-          fill
-          priority
-          sizes="100vw"
-          className={cn(
-            "h-full w-full object-cover object-center md:object-[center_34%]",
-            isNight
-              ? "[filter:brightness(1.12)_contrast(1.06)_saturate(1.08)]"
-              : "[filter:brightness(1.03)_contrast(1.02)]",
-          )}
-        />
-      </div>
-
-      <div
-        className={cn(
-          "absolute inset-0 -z-10",
-          isNight
-            ? "bg-[radial-gradient(circle_at_48%_37%,rgba(94,124,171,0.2),rgba(4,9,24,0.72)_45%,rgba(2,5,14,0.86)_76%)]"
-            : "bg-[radial-gradient(circle_at_52%_30%,rgba(255,248,240,0.26),rgba(110,142,182,0.3)_34%,rgba(18,37,63,0.66)_74%)]",
-        )}
+      <Image
+        src="/images/hero-church.webp"
+        alt="Alexandrina playing harp in a church"
+        fill
+        priority
+        sizes="100vw"
+        className="absolute inset-0 -z-20 object-cover object-[58%_center] md:object-[center_34%]"
       />
+      <div className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(2,8,18,0.91)_0%,rgba(2,8,18,0.68)_42%,rgba(2,8,18,0.18)_75%,rgba(2,8,18,0.34)_100%)]" />
+      <div className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(2,8,18,0.2)_40%,rgba(2,8,18,0.8)_100%)]" />
 
-      <div
-        className={cn(
-          "absolute inset-0 -z-10",
-          isNight
-            ? "bg-[linear-gradient(180deg,rgba(2,8,18,0.4)_8%,rgba(2,8,18,0.12)_46%,rgba(2,8,18,0.64)_100%)]"
-            : "bg-[linear-gradient(180deg,rgba(242,237,229,0.24)_0%,rgba(28,52,83,0.3)_44%,rgba(16,34,60,0.5)_72%,rgba(255,252,250,0.78)_100%)]",
-        )}
-      />
-
-      {!isNight && (
-        <div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(circle_at_50%_38%,rgba(8,24,44,0.36)_0%,rgba(8,24,44,0.18)_32%,rgba(8,24,44,0)_66%)]" />
-      )}
-
-      {!prefersReducedMotion && (
-        <div className="absolute inset-0 -z-10 pointer-events-none">
-          {INK_PARTICLES.map((particle) => (
-            <motion.span
-              key={`${particle.left}-${particle.top}`}
-              className="absolute h-1 w-1 rounded-full bg-white/65 blur-[0.5px]"
-              style={{ left: particle.left, top: particle.top }}
-              animate={{ opacity: [0.2, 0.95, 0.3], scale: [1, 1.8, 1] }}
-              transition={{
-                duration: particle.duration,
-                repeat: Infinity,
-                ease: "easeInOut",
-                delay: particle.delay,
-              }}
-            />
-          ))}
-        </div>
-      )}
-
-      <div
-        className={cn(
-          "pointer-events-none absolute inset-x-0 bottom-[-1px] z-0 h-[28vh]",
-          isNight
-            ? "bg-[linear-gradient(180deg,rgba(4,10,18,0)_0%,rgba(2,6,15,0.44)_42%,rgba(1,3,10,0.84)_100%)]"
-            : "bg-[linear-gradient(180deg,rgba(255,252,250,0)_0%,rgba(255,252,250,0.38)_72%,rgba(255,252,250,0.97)_100%)]",
-        )}
-      />
-
-      <div className="relative z-10 mx-auto flex min-h-[100svh] w-full max-w-5xl flex-col items-center justify-center px-4 pb-[clamp(2.5rem,7vh,6rem)] pt-[clamp(5rem,11vh,9rem)] text-center">
-        {/* Legibility scrim: darkens the busy photo directly behind the copy so light text always reads */}
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_72%_56%_at_50%_44%,rgba(2,8,18,0.62),rgba(2,8,18,0.32)_52%,rgba(2,8,18,0)_78%)]"
-        />
+      <div className="container mx-auto flex min-h-[100svh] max-w-6xl items-end px-4 pb-20 pt-28 md:items-center md:pb-24">
         <motion.div
-          initial={{ opacity: 0, y: prefersReducedMotion ? 0 : 24 }}
+          initial={{ opacity: 0, y: prefersReducedMotion ? 0 : 16 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: prefersReducedMotion ? 0 : 0.9 }}
-          className="relative w-full max-w-4xl"
+          transition={{ duration: prefersReducedMotion ? 0 : 0.65 }}
+          className="max-w-[42rem]"
         >
-          <motion.h1
-            className={cn(
-              "mx-auto max-w-[15ch] font-qwigley text-[clamp(2.75rem,min(11vw,11vh),7.5rem)] leading-[0.88] tracking-[0.01em]",
-              isNight
-                ? "text-white drop-shadow-[0_8px_24px_rgba(0,0,0,0.6)]"
-                : "text-[rgb(252,248,240)] [text-shadow:0_3px_0_rgba(8,18,34,0.22),0_12px_28px_rgba(8,18,34,0.55)]",
-            )}
-            initial={{ opacity: 0, scale: prefersReducedMotion ? 1 : 0.96 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: prefersReducedMotion ? 0 : 1.1, delay: prefersReducedMotion ? 0 : 0.2 }}
-          >
-            <span className="block">{heroCopy.firstName}</span>
-            <span className="mt-1 block md:mt-1.5">{heroCopy.lastName}</span>
-          </motion.h1>
-
-          <motion.p
-            className={cn(
-              "mt-1 font-qwigley text-[clamp(1.6rem,min(6vw,4.6vh),2.95rem)] leading-[0.95]",
-              isNight
-                ? "text-white drop-shadow-[0_2px_14px_rgba(0,0,0,0.7)]"
-                : "text-[rgb(253,250,245)] [text-shadow:0_1px_2px_rgba(8,18,34,0.55),0_8px_22px_rgba(8,18,34,0.7)]",
-            )}
-            initial={{ opacity: 0, y: prefersReducedMotion ? 0 : 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: prefersReducedMotion ? 0 : 0.8, delay: prefersReducedMotion ? 0 : 0.35 }}
-          >
+          <p className="mb-5 font-inter text-xs tracking-[0.16em] text-white/75">
             {heroCopy.role}
-          </motion.p>
-
-          <motion.p
-            className={cn(
-              "mx-auto mt-[clamp(0.5rem,1.6vh,1.25rem)] max-w-[44ch] font-inter text-[clamp(0.95rem,1.8vh,1.1rem)] font-medium leading-relaxed",
-              isNight
-                ? "text-white [text-shadow:0_1px_2px_rgba(0,0,0,0.6),0_4px_14px_rgba(0,0,0,0.5)]"
-                : "text-white [text-shadow:0_1px_2px_rgba(8,18,34,0.6),0_6px_16px_rgba(8,18,34,0.7)]",
-            )}
-            initial={{ opacity: 0, y: prefersReducedMotion ? 0 : 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: prefersReducedMotion ? 0 : 0.8, delay: prefersReducedMotion ? 0 : 0.4 }}
-          >
+          </p>
+          <h1 className="font-cormorant text-[clamp(3.45rem,14.5vw,5.8rem)] font-light leading-[0.8] tracking-[-0.04em] md:text-[clamp(5rem,9vw,7.8rem)] md:leading-[0.78] md:tracking-[-0.045em]">
+            <span className="block">{heroCopy.firstName}</span>
+            <span className="block">{heroCopy.lastName}</span>
+          </h1>
+          <p className="mt-7 max-w-[34rem] text-[1rem] leading-7 text-white/86 md:text-[1.1rem]">
             {heroCopy.tagline}
-          </motion.p>
+          </p>
+          <p className="mt-5 border-l border-white/45 pl-4 text-sm text-white/76">
+            {heroCopy.announcement}
+          </p>
 
-          <motion.div
-            className="mt-[clamp(0.75rem,2.2vh,1.75rem)] flex justify-center"
-            initial={{ opacity: 0, y: prefersReducedMotion ? 0 : 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: prefersReducedMotion ? 0 : 0.7, delay: prefersReducedMotion ? 0 : 0.45 }}
-          >
-            <p
-              className={cn(
-                "inline-flex items-center gap-3 rounded-full px-5 py-2 text-[0.73rem] font-inter uppercase tracking-[0.27em] backdrop-blur-sm",
-                isNight
-                  ? "border border-white/25 bg-black/35 text-white/85"
-                  : "border border-[rgba(20,40,66,0.4)] bg-[rgba(255,252,248,0.72)] text-[rgb(20,40,66)]",
-              )}
-            >
-              <span
-                className={cn(
-                  "h-1.5 w-1.5 rounded-full",
-                  isNight ? "bg-white/90" : "bg-[rgb(20,40,66)]",
-                )}
-                aria-hidden
-              />
-              {heroCopy.announcement}
-            </p>
-          </motion.div>
-
-          <motion.div
-            className="mt-[clamp(1rem,3vh,2.75rem)] flex flex-col items-center justify-center gap-[clamp(0.75rem,2vh,1.25rem)] sm:flex-row"
-            initial={{ opacity: 0, y: prefersReducedMotion ? 0 : 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: prefersReducedMotion ? 0 : 0.75, delay: prefersReducedMotion ? 0 : 0.55 }}
-          >
+          <div className="mt-8 grid w-full max-w-md grid-cols-2 gap-3 sm:flex sm:max-w-none sm:flex-wrap sm:items-center sm:gap-x-6 sm:gap-y-4">
             <a
               href="#music"
-              className="group relative isolate inline-flex min-w-[12rem] items-center justify-center px-8 py-3.5 text-center"
+              className="col-span-2 inline-flex min-h-12 items-center justify-center gap-2 border border-white bg-white px-5 py-3 text-sm font-medium text-midnightNavy transition-colors hover:bg-white/85 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lilacHalo sm:col-span-1"
             >
-              <span
-                className={cn(
-                  "pointer-events-none absolute inset-0 rounded-[0.15rem] transition-transform duration-300 group-hover:rotate-[-0.5deg]",
-                  isNight
-                    ? "border border-white/70"
-                    : "border border-[rgba(242,236,226,0.74)] bg-[rgba(12,30,53,0.4)]",
-                )}
-              />
-              <span
-                className={cn(
-                  "pointer-events-none absolute inset-0 rounded-[0.15rem] translate-x-[2px] translate-y-[2px] transition-transform duration-300 group-hover:translate-x-[3px] group-hover:translate-y-[3px]",
-                  isNight ? "border border-white/35" : "border border-[rgba(242,236,226,0.34)]",
-                )}
-              />
-              <span
-                className={cn(
-                  "relative inline-flex items-center gap-2.5 font-qwigley text-[clamp(1.65rem,min(5.5vw,4.2vh),2.45rem)] leading-none",
-                  isNight
-                    ? "text-white"
-                    : "text-[rgb(246,240,230)] drop-shadow-[0_2px_6px_rgba(5,14,26,0.35)]",
-                )}
-              >
-                <Play
-                  className={cn(
-                    "h-4 w-4",
-                    isNight ? "text-white/90" : "text-[rgb(246,240,230)]",
-                  )}
-                />
-                {heroCopy.primaryCta}
-              </span>
+              <Play className="h-4 w-4" aria-hidden />
+              {heroCopy.primaryCta}
             </a>
+            <a
+              href="#lessons"
+              className="inline-flex min-h-11 items-center justify-center border border-white/35 px-3 py-2 text-center text-sm transition-colors hover:border-white sm:min-h-0 sm:border-x-0 sm:border-t-0 sm:border-b-white/70 sm:px-0"
+            >
+              {heroCopy.studyCta}
+            </a>
+            <a
+              href="#collaborate"
+              className="inline-flex min-h-11 items-center justify-center border border-white/35 px-3 py-2 text-center text-sm transition-colors hover:border-white sm:min-h-0 sm:border-x-0 sm:border-t-0 sm:border-b-white/70 sm:px-0"
+            >
+              {heroCopy.workCta}
+            </a>
+          </div>
 
-            <div className="flex items-center gap-5 sm:gap-6">
-              {[
-                { href: "#lessons", label: heroCopy.studyCta },
-                { href: "#collaborate", label: heroCopy.workCta },
-              ].map((link) => (
-                <a
-                  key={link.href}
-                  href={link.href}
-                  className={cn(
-                    "font-qwigley text-[clamp(1.65rem,min(5.5vw,4.2vh),2.5rem)] leading-none underline-offset-8 transition-colors duration-300 hover:underline",
-                    isNight
-                      ? "text-white/85 hover:text-white"
-                      : "text-[rgb(246,240,230)]/96 drop-shadow-[0_2px_6px_rgba(5,14,26,0.35)] hover:text-[rgb(255,250,242)]",
-                  )}
-                >
-                  {link.label}
-                </a>
-              ))}
-            </div>
-          </motion.div>
-
-          <motion.div
-            className="mt-[clamp(1rem,3vh,3rem)] flex justify-center"
-            initial={{ opacity: 0, y: prefersReducedMotion ? 0 : 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: prefersReducedMotion ? 0 : 0.75, delay: prefersReducedMotion ? 0 : 0.7 }}
-          >
-            <SocialLinks
-              size="sm"
-              className="gap-2.5"
-              itemClassName={cn(
-                "backdrop-blur-sm",
-                isNight
-                  ? "border border-white/30 bg-black/35 hover:bg-black/45"
-                  : "border border-[rgba(14,30,52,0.28)] bg-[rgba(255,252,247,0.65)] hover:bg-[rgba(255,252,247,0.86)]",
-              )}
-            />
-          </motion.div>
+          <SocialLinks
+            size="sm"
+            tone="light"
+            className="mt-8 gap-2"
+            itemClassName="border border-white/25 bg-black/20 hover:bg-white/10"
+          />
         </motion.div>
       </div>
 
       <button
         type="button"
         onClick={scrollToNextSection}
-        className={cn(
-          "absolute left-1/2 -translate-x-1/2 bottom-8 z-20",
-          "inline-flex h-11 w-11 items-center justify-center rounded-full",
-          isNight
-            ? "border border-white/45 bg-black/30 backdrop-blur-sm"
-            : "border border-[rgba(14,30,52,0.45)] bg-[rgba(255,252,247,0.78)] backdrop-blur-sm",
-          "cursor-pointer transition-all duration-300 hover:scale-105 active:scale-95",
-          "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lilacHalo focus-visible:ring-offset-2 focus-visible:ring-offset-transparent",
-          prefersReducedMotion ? "animate-none" : "motion-safe:animate-bounce",
-        )}
-        aria-label="Scroll to next section"
+        className="absolute bottom-5 right-5 inline-flex h-11 w-11 items-center justify-center border border-white/35 bg-black/20 transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lilacHalo md:bottom-8 md:right-8"
+        aria-label="Scroll to music"
       >
-        <ArrowDown
-          className={cn("h-4 w-4", isNight ? "text-white/90" : "text-[rgb(14,30,52)]")}
-          aria-hidden
-        />
+        <ArrowDown className="h-4 w-4" aria-hidden />
       </button>
     </section>
   );

@@ -1,13 +1,14 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { ArrowUpRight, Menu, Moon, Sun, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Moon, Sun, Menu, X, ArrowUpRight } from "lucide-react";
+import { useEffect, useState } from "react";
+import { BrandWordmark } from "@/components/common/brand-wordmark";
 import { useTheme } from "@/components/providers/theme-provider";
 import { navigationItems } from "@/content/site-content";
 import { cn } from "@/lib/utils";
-import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 
 export function Navigation() {
   const { theme, toggleTheme } = useTheme();
@@ -23,15 +24,8 @@ export function Navigation() {
         setIsScrolled(window.scrollY > 20);
         return;
       }
-
       const hero = document.getElementById("home");
-      if (!hero) {
-        setIsScrolled(window.scrollY > 20);
-        return;
-      }
-
-      const trigger = Math.max(hero.offsetHeight - 140, 20);
-      setIsScrolled(window.scrollY > trigger);
+      setIsScrolled(window.scrollY > Math.max((hero?.offsetHeight ?? 160) - 140, 20));
     };
 
     handleScroll();
@@ -57,248 +51,129 @@ export function Navigation() {
     };
   }, [isMobileMenuOpen]);
 
-  const resolveHref = (href: string) => {
-    if (!href.startsWith("#")) return href;
-    return isHomeRoute ? href : `/${href}`;
-  };
-
+  const resolveHref = (href: string) =>
+    href.startsWith("#") && !isHomeRoute ? `/${href}` : href;
   const isRouteLink = (href: string) => href.startsWith("/") && href !== "/";
-
   const logoHref = isHomeRoute ? "#home" : "/#home";
-
-  const isNightScrolled = isScrolled && theme === "night";
-  const isDayScrolled = isScrolled && theme === "day";
+  const onPhoto = !isScrolled && isHomeRoute;
 
   return (
     <nav
       aria-label="Primary"
       className={cn(
-        "fixed top-0 left-0 right-0 z-50 transition-all duration-500",
-        isNightScrolled
-          ? "bg-[rgb(var(--card)/0.95)] backdrop-blur-md border-b border-white/10 shadow-sm"
-          : isDayScrolled
-            ? "bg-white/96 border-b border-black/5 shadow-sm"
-            : "bg-black/45"
+        "fixed inset-x-0 top-0 z-50 border-b transition-colors duration-300",
+        isMobileMenuOpen
+          ? theme === "night"
+            ? "border-white/10 bg-[rgb(var(--background))] text-foreground"
+            : "border-black/10 bg-white text-midnightNavy"
+          : onPhoto
+          ? "border-white/15 bg-black/35 text-white"
+          : theme === "night"
+            ? "border-white/10 bg-[rgb(var(--background))] text-foreground"
+            : "border-black/10 bg-white text-midnightNavy",
       )}
     >
       <div className="container mx-auto px-4">
         <div className="flex h-[4.5rem] items-center justify-between md:h-20">
-          {/* Logo */}
           <motion.div
-            initial={{ opacity: 0, x: -20 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: prefersReducedMotion ? 0 : 0.5 }}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: prefersReducedMotion ? 0 : 0.35 }}
           >
-            <Link href={logoHref} className="relative group block">
-              <svg
-                width="180"
-                height="50"
-                viewBox="0 0 180 50"
-                className={cn(
-                  "h-10 w-[150px] transition-all duration-300 md:h-[50px] md:w-[180px]",
-                  isNightScrolled
-                    ? "text-foreground"
-                    : isDayScrolled
-                      ? "text-midnightNavy"
-                      : "text-white drop-shadow-[0_3px_8px_rgba(0,0,0,0.55)]"
-                )}
-              >
-                <defs>
-                  <style>
-                    {`
-                    @keyframes dash {
-                      to {
-                        stroke-dashoffset: 0;
-                      }
-                    }
-                    .logo-path {
-                      stroke-dasharray: 500;
-                      stroke-dashoffset: 500;
-                      fill: none;
-                      stroke: currentColor;
-                      stroke-width: 1.5;
-                      transition: stroke-dashoffset 0.8s ease;
-                    }
-                    .group:hover .logo-path {
-                      animation: dash 0.8s ease forwards;
-                    }
-                    .logo-text {
-                      font-family: var(--font-cormorant);
-                      font-size: 36px;
-                      font-weight: 300;
-                      fill: currentColor;
-                    }
-                  `}
-                  </style>
-                </defs>
-                <text x="90" y="35" textAnchor="middle" className="logo-text">
-                  slun<tspan style={{ letterSpacing: "-0.05em" }}>sh</tspan>ine
-                </text>
-                <path className="logo-path" d="M 20 40 Q 90 45 160 40" />
-              </svg>
+            <Link
+              href={logoHref}
+              aria-label="SlunShine home"
+              className="block transition-opacity hover:opacity-70"
+            >
+              <BrandWordmark />
             </Link>
           </motion.div>
 
-          {/* Desktop Navigation */}
-          <motion.div
-            className="hidden md:flex items-center gap-8"
-            initial={{ opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: prefersReducedMotion ? 0 : 0.5, delay: 0.2 }}
-          >
+          <div className="hidden items-center gap-8 md:flex">
             {navigationItems.map((link) => (
               <Link
                 key={link.href}
                 href={resolveHref(link.href)}
-                className={cn(
-                  "relative font-inter text-sm font-light tracking-wide",
-                  "inline-flex items-center gap-1",
-                  "transition-colors duration-300",
-                  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lilacHalo rounded-sm",
-                  "hover:opacity-100",
-                  isNightScrolled
-                    ? "text-foreground hover:text-foreground"
-                    : isDayScrolled
-                      ? "text-midnightNavy hover:text-midnightNavy"
-                      : "text-white hover:text-white font-normal drop-shadow-[0_3px_10px_rgba(0,0,0,0.65)]",
-                  "after:content-[''] after:absolute after:bottom-[-4px] after:left-0",
-                  "after:w-0 after:h-[1px] after:transition-all after:duration-300",
-                  "hover:after:w-full",
-                  isScrolled ? "after:bg-coral" : "after:bg-white",
-                )}
+                className="relative inline-flex items-center gap-1 font-inter text-sm after:absolute after:-bottom-1 after:left-0 after:h-px after:w-0 after:bg-current after:transition-all hover:after:w-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lilacHalo"
               >
                 {link.label}
                 {isRouteLink(link.href) && (
-                  <ArrowUpRight
-                    className="w-3.5 h-3.5 opacity-70 shrink-0"
-                    aria-hidden
-                  />
+                  <ArrowUpRight className="h-3.5 w-3.5 opacity-60" aria-hidden />
                 )}
               </Link>
             ))}
-          </motion.div>
+          </div>
 
-          {/* Theme Toggle & Mobile Menu */}
-          <motion.div
-            className="flex items-center gap-2 md:gap-4"
-            initial={{ opacity: 0, x: 20 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: prefersReducedMotion ? 0 : 0.5 }}
-          >
+          <div className="flex items-center gap-2">
             <button
               onClick={toggleTheme}
-              className={cn(
-                "inline-flex h-11 w-11 items-center justify-center rounded-full p-0 transition-all duration-300",
-                "hover:scale-110 active:scale-95",
-                "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lilacHalo",
-                isNightScrolled
-                  ? "bg-white/15 hover:bg-white/25"
-                  : isDayScrolled
-                    ? "bg-babyPink/70 hover:bg-babyPink/90"
-                    : "bg-white/20 hover:bg-white/30"
-              )}
-              aria-label="Toggle theme"
+              className="inline-flex h-11 w-11 items-center justify-center border border-current/25 transition-colors hover:bg-current/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lilacHalo"
+              aria-label={`Switch to ${theme === "night" ? "day" : "night"} theme`}
             >
               {theme === "night" ? (
-                <Sun
-                  className={cn(
-                    "w-5 h-5",
-                    isNightScrolled ? "text-foreground" : isDayScrolled ? "text-midnightNavy" : "text-white"
-                  )}
-                />
+                <Sun className="h-5 w-5" aria-hidden />
               ) : (
-                <Moon
-                  className={cn(
-                    "w-5 h-5",
-                    isNightScrolled ? "text-foreground" : isDayScrolled ? "text-midnightNavy" : "text-white"
-                  )}
-                />
+                <Moon className="h-5 w-5" aria-hidden />
               )}
             </button>
-
             <button
-              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+              onClick={() => setIsMobileMenuOpen((open) => !open)}
               aria-expanded={isMobileMenuOpen}
               aria-controls="mobile-navigation"
-              className={cn(
-                "md:hidden inline-flex h-11 w-11 items-center justify-center rounded-full p-0 transition-all duration-300",
-                "hover:scale-110 active:scale-95",
-                "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lilacHalo",
-                isNightScrolled
-                  ? "bg-white/15 hover:bg-white/25"
-                  : isDayScrolled
-                    ? "bg-babyPink/70 hover:bg-babyPink/90"
-                    : "bg-white/20 hover:bg-white/30"
-              )}
-              aria-label="Toggle mobile menu"
+              className="inline-flex h-11 w-11 items-center justify-center border border-current/25 transition-colors hover:bg-current/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lilacHalo md:hidden"
+              aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
             >
               {isMobileMenuOpen ? (
-                <X
-                  className={cn(
-                    "w-5 h-5",
-                    isNightScrolled
-                      ? "text-foreground"
-                      : isDayScrolled
-                        ? "text-midnightNavy"
-                        : "text-white"
-                  )}
-                />
+                <X className="h-5 w-5" aria-hidden />
               ) : (
-                <Menu
-                  className={cn(
-                    "w-5 h-5",
-                    isNightScrolled
-                      ? "text-foreground"
-                      : isDayScrolled
-                        ? "text-midnightNavy"
-                        : "text-white"
-                  )}
-                />
+                <Menu className="h-5 w-5" aria-hidden />
               )}
             </button>
-          </motion.div>
+          </div>
         </div>
 
-        {/* Mobile Menu */}
         <AnimatePresence>
           {isMobileMenuOpen && (
             <motion.div
-              initial={{ opacity: 0, height: 0 }}
-              animate={{ opacity: 1, height: "auto" }}
-              exit={{ opacity: 0, height: 0 }}
-              transition={{ duration: 0.3 }}
+              initial={{ y: -8 }}
+              animate={{ y: 0 }}
+              exit={{ y: -8 }}
+              transition={{ duration: prefersReducedMotion ? 0 : 0.2 }}
               id="mobile-navigation"
               className={cn(
-                "md:hidden overflow-hidden rounded-b-2xl border-t shadow-lg",
+                "fixed inset-x-0 bottom-0 top-[4.5rem] overflow-y-auto md:hidden",
                 theme === "night"
-                  ? "bg-[rgb(var(--card))] border-white/10"
-                  : "bg-white border-black/5"
+                  ? "bg-[rgb(var(--background))] text-foreground"
+                  : "bg-white text-midnightNavy",
               )}
             >
-              <div className="flex flex-col gap-1.5 px-2 py-3">
-                {navigationItems.map((link) => (
-                  <Link
-                    key={link.href}
-                    href={resolveHref(link.href)}
-                    onClick={() => setIsMobileMenuOpen(false)}
-                    className={cn(
-                      "flex min-h-11 items-center gap-2 rounded-xl px-3 py-2.5 font-inter text-[0.95rem] tracking-[0.01em]",
-                      "transition-colors duration-200",
-                      "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lilacHalo rounded-md",
-                      theme === "night"
-                        ? "text-foreground/90 hover:text-foreground hover:bg-white/10"
-                        : "text-midnightNavy/90 hover:text-midnightNavy hover:bg-midnightNavy/10"
-                    )}
-                  >
-                    {link.label}
-                    {isRouteLink(link.href) && (
-                      <ArrowUpRight
-                        className="w-3.5 h-3.5 opacity-60 shrink-0"
-                        aria-hidden
-                      />
-                    )}
-                  </Link>
-                ))}
+              <div className="mx-auto flex min-h-full max-w-6xl flex-col px-4 py-7">
+                <p className="text-xs tracking-[0.16em] text-foreground/55">
+                  NAVIGATION
+                </p>
+                <div className="mt-5 border-t border-foreground/20">
+                  {navigationItems.map((link, index) => (
+                    <Link
+                      key={link.href}
+                      href={resolveHref(link.href)}
+                      onClick={() => setIsMobileMenuOpen(false)}
+                      className="group grid min-h-16 grid-cols-[2rem_1fr_auto] items-center gap-3 border-b border-foreground/20 py-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lilacHalo"
+                    >
+                      <span className="text-xs text-foreground/45">
+                        {String(index + 1).padStart(2, "0")}
+                      </span>
+                      <span className="font-cormorant text-3xl font-light leading-none">
+                        {link.label}
+                      </span>
+                      {isRouteLink(link.href) && (
+                        <ArrowUpRight
+                          className="h-4 w-4 text-foreground/55 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                          aria-hidden
+                        />
+                      )}
+                    </Link>
+                  ))}
+                </div>
               </div>
             </motion.div>
           )}

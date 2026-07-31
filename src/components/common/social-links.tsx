@@ -6,6 +6,7 @@ import { socialLinks, type SocialPlatform } from "@/content/site-content";
 import { cn } from "@/lib/utils";
 
 type SocialLinksSize = "sm" | "md";
+type SocialLinksTone = "theme" | "light";
 
 interface SocialIconProps {
   platform: SocialPlatform;
@@ -17,6 +18,7 @@ interface SocialLinksProps {
   className?: string;
   itemClassName?: string;
   size?: SocialLinksSize;
+  tone?: SocialLinksTone;
 }
 
 const sizeClassMap: Record<SocialLinksSize, { container: string; icon: string }> = {
@@ -64,6 +66,7 @@ export function SocialLinks({
   className,
   itemClassName,
   size = "sm",
+  tone = "theme",
 }: SocialLinksProps) {
   const { theme } = useTheme();
   const sizeClasses = sizeClassMap[size];
@@ -83,7 +86,7 @@ export function SocialLinks({
               sizeClasses.container,
               "rounded-full transition-all duration-300",
               "hover:scale-110 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lilacHalo",
-              theme === "night"
+              tone === "light" || theme === "night"
                 ? "bg-white/10 hover:bg-white/20"
                 : "bg-black/5 hover:bg-black/10",
               itemClassName,
@@ -94,7 +97,9 @@ export function SocialLinks({
               platform={platform}
               className={cn(
                 sizeClasses.icon,
-                theme === "night" ? "text-white" : "text-midnightNavy",
+                tone === "light" || theme === "night"
+                  ? "text-white"
+                  : "text-midnightNavy",
               )}
             />
           </a>
