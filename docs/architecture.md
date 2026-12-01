@@ -1,40 +1,5 @@
 # Architecture
 
-## Overview
+The home route renders a release poster, artist introduction and contact details. The silent portrait plays once and holds its final frame. Visitors who prefer reduced motion see that pose from the start. The teaser player uses a separate native video element inside a modal dialog. Its link opens the MP4 directly when JavaScript is unavailable.
 
-The app uses Next.js App Router with a small feature-oriented structure:
-
-- `src/app`: route entries and global app shell
-- `src/components`: reusable UI and homepage section composition
-- `src/features`: route-level feature modules with internal subcomponents
-- `src/content`: typed content/config source
-- `src/lib`: domain data helpers and utilities
-
-## Content and Data Boundaries
-
-- `src/content/site-content.ts` contains editable site content and metadata.
-- Components should consume typed content/data instead of hardcoding repeated strings or URLs.
-
-## Component Boundaries
-
-- `components/common`: cross-section primitives (`BrandWordmark`, `SocialLinks`).
-- `components/layout`: navigation/footer and app-level chrome pieces.
-- `components/sections`: homepage sections only.
-
-## Naming Conventions
-
-- File names use kebab-case (`video-gallery.tsx`, `social-links.tsx`).
-- Exported component names use PascalCase (`VideoGallery`, `SocialLinks`).
-- Keep route page files thin; move route logic to `features/*` when complexity grows.
-
-## Styling and Motion
-
-- Global tokens and shared utilities live in `src/app/globals.css`.
-- Component-specific behavior should stay close to the component instead of adding broad global CSS.
-- Respect `prefers-reduced-motion` for animated interactions.
-
-## Theme
-
-- Theme is initialized before hydration in `src/app/layout.tsx`.
-- Runtime theme state is managed by `ThemeProvider`.
-- `data-theme` on `<html>` drives day/night token switching.
+The campaign shares its release information between the page and social metadata through `src/content/site-content.ts`. The previous collaboration URL redirects to the contact section. The site keeps its existing Vercel analytics and speed insights.
