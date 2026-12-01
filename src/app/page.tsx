@@ -47,7 +47,7 @@ export default function Home() {
             <img className="artist-photo" src="/release/ally-in-blue.webp" width="1600" height="897" loading="lazy" alt="Ally in a white dress, one hand raised to her face, framed by translucent blue drapes" />
             <div className="artist-copy">
               <h2 id="artist-title">Ally</h2>
-              <p>Ally is an emerging Bulgarian artist finding her own sound between R&amp;B and pop.</p>
+              <p>Ally is an up-and-coming R&amp;B and pop artist developing a new style for the Bulgarian music scene.</p>
               <div className="artist-links">
                 <a href={artistLinks.youtube}><Youtube aria-hidden="true" size={20} />YouTube</a>
                 <a href={artistLinks.instagram}><Instagram aria-hidden="true" size={17} />Instagram</a>
