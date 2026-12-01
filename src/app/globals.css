@@ -1,6 +1,6 @@
 @font-face {
-  font-family: "Mrs Saint Delafield";
-  src: url("/fonts/mrs-saint-delafield.ttf") format("truetype");
+  font-family: Italiana;
+  src: url("/fonts/italiana-regular.ttf") format("truetype");
   font-weight: 400;
   font-display: swap;
 }
@@ -26,7 +26,7 @@
   --line: rgb(211 202 228 / 25%);
   --gutter: clamp(1.25rem, 5vw, 5.25rem);
   --type: Spectral, Georgia, serif;
-  --signature: "Mrs Saint Delafield", cursive;
+  --signature: Italiana, Georgia, serif;
   font-family: var(--type);
 }
 * { box-sizing: border-box; }
@@ -54,7 +54,7 @@ p, h1, h2, figure { margin: 0; }
   border-bottom: 1px solid var(--line);
 }
 .signature {
-  font: 400 4rem/1 var(--signature);
+  font: 400 3.5rem/1 var(--signature);
   justify-self: start;
   padding-right: .12em;
 }
