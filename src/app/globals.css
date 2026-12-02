@@ -113,6 +113,7 @@ p, h1, h2, figure { margin: 0; }
   margin-inline: auto;
 }
 .song-lettering img { display: block; width: 100%; height: auto; }
+.song-lettering picture { position: relative; display: block; }
 .latin-title {
   font: 400 clamp(1.1rem, 1.3vw, 1.35rem)/1.35 var(--type);
   font-variant-caps: small-caps;
@@ -273,30 +274,41 @@ footer:target .email { text-decoration: underline; text-decoration-color: #817b9
   .release-cue { margin-top: .75rem; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .song-lettering[data-ready]::before,
-  .poster-content:has(.teaser-link:is(:hover, :focus-visible)) .song-lettering[data-ready]::after {
+  .song-lettering[data-ready] { --pass: silver-pass 2.2s .3s both ease-in-out; }
+  .poster-content:has(.teaser-link:is(:hover, :focus-visible)) .song-lettering[data-ready] {
+    --return-pass: silver-pass 1.3s both reverse ease-in-out;
+  }
+  .song-lettering[data-ready]::before, .song-lettering[data-ready] picture::before,
+  .song-lettering[data-ready]::after, .song-lettering[data-ready] picture::after {
     content: "";
     position: absolute;
     z-index: 1;
     inset: 0;
     pointer-events: none;
-    /* Highlight the painted reflections inside the same moving band as the lettering. */
-    background:
-      radial-gradient(ellipse 3.5% 6% at 22.2% 18.9%, white, transparent),
-      radial-gradient(ellipse 2.7% 4.8% at 93.75% 83.8%, #f7efffd9, transparent),
-      #fff7f0c4;
+    animation: var(--pass);
+  }
+  .song-lettering[data-ready] picture::before, .song-lettering[data-ready] picture::after {
+    background: #fff7f0c4;
     mask:
-      var(--lettering-mask) 0 0 / 100% 100% no-repeat,
-      linear-gradient(112deg, transparent 44%, #0007 49%, black 50%, transparent 54%) 120% center / 250% 100% no-repeat;
+      linear-gradient(112deg, transparent 44%, #0007 49%, black 50%, transparent 54%) 120% center / 250% 100% no-repeat,
+      var(--lettering-mask) 0 0 / 100% 100% no-repeat;
     mask-composite: intersect;
   }
-  .song-lettering[data-ready]::before { animation: silver-pass 2.2s .3s both ease-in-out; }
-  .poster-content:has(.teaser-link:is(:hover, :focus-visible)) .song-lettering[data-ready]::after {
-    animation: silver-pass 1.3s both reverse ease-in-out;
+  /* Only these two reflections cast light beyond the painted edges. */
+  .song-lettering[data-ready]::before, .song-lettering[data-ready]::after {
+    z-index: 2;
+    background:
+      radial-gradient(ellipse 5% 8.8% at 22.2% 18.9%, white 5%, #f4eaffdb 22%, #d8c5ff99 42%, #c1a5ff45 64%, transparent),
+      radial-gradient(ellipse 4% 7% at 93.75% 83.8%, #fffaff 5%, #eee4ffcc 21%, #c9b3fa80 43%, #c1a5ff38 63%, transparent);
+    mix-blend-mode: screen;
+    mask: linear-gradient(112deg, transparent 34%, black 48%, black 52%, transparent 66%) 120% center / 250% 100% no-repeat;
+  }
+  .song-lettering[data-ready]::after, .song-lettering[data-ready] picture::after {
+    animation: var(--return-pass, none);
   }
   @keyframes silver-pass {
-    from { mask-position: 0 0, 120% center; }
-    to { mask-position: 0 0, -20% center; }
+    from { mask-position: 120% center, 0 0; }
+    to { mask-position: -20% center, 0 0; }
   }
   .screening[open] { animation: screening-in .24s ease-out; }
   @keyframes screening-in { from { opacity: .4; transform: translateY(.5rem); } }
