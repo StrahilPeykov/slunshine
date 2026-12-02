@@ -1,6 +1,6 @@
 export const siteMetadata = {
   siteUrl: "https://slunshine.com",
-  title: "Любов, любов by Ally",
+  title: "Ally | Любов, любов (Lyubov, Lyubov)",
   author: "Alexandrina Kushinchanova",
 } as const;
 
