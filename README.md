@@ -15,3 +15,5 @@ In Vercel’s Production environment, set `NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN` to
 Use a PostHog funnel from `release_visit` to `teaser_start` to `teaser_complete` before release, or from `release_visit` to `listen_click` after release. Each page load gets a fresh ID held in memory, so these rates are per visit and each step counts once per visit. The silent homepage portrait has no playback tracking.
 
 Break down a funnel by `source` or `placement`. For social links, use `utm_source=instagram`, `tiktok`, or `youtube` and `utm_content=bio`, `story`, or `description`. Example: `https://slunshine.com/?utm_source=instagram&utm_content=story`.
+
+The footer email records `booking_click`. Artist profile links record `social_click` once per destination per visit. Both count clicks, not completed emails or follows.

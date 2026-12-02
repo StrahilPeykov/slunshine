@@ -1,5 +1,6 @@
 import { Instagram, Music2, Youtube } from "lucide-react";
 import { ReleaseCue } from "@/components/release-cue";
+import { ArtistLink } from "@/components/artist-link";
 import { HeroPortrait } from "@/components/hero-portrait";
 import { artistLinks, release } from "@/content/site-content";
 
@@ -12,9 +13,9 @@ export default function Home() {
           <a href="#artist">Artist</a>
           <a href="#contact">Contact</a>
         </nav>
-        <a className="channel-link" href={artistLinks.youtube} aria-label="Ally on YouTube">
+        <ArtistLink className="channel-link" to="youtube" aria-label="Ally on YouTube">
           <Youtube aria-hidden="true" size={22} /><span>YouTube</span>
-        </a>
+        </ArtistLink>
       </header>
       <main id="main-content">
         <section className="poster" id="single" aria-labelledby="song-title">
@@ -34,9 +35,9 @@ export default function Home() {
               <h2 id="artist-title">Ally</h2>
               <p>Ally is an up-and-coming R&amp;B and pop artist developing a new style for the Bulgarian music scene.</p>
               <div className="artist-links">
-                <a href={artistLinks.youtube}><Youtube aria-hidden="true" size={20} />YouTube</a>
-                <a href={artistLinks.instagram}><Instagram aria-hidden="true" size={17} />Instagram</a>
-                <a href={artistLinks.tiktok}><Music2 aria-hidden="true" size={17} />TikTok</a>
+                <ArtistLink to="youtube"><Youtube aria-hidden="true" size={20} />YouTube</ArtistLink>
+                <ArtistLink to="instagram"><Instagram aria-hidden="true" size={17} />Instagram</ArtistLink>
+                <ArtistLink to="tiktok"><Music2 aria-hidden="true" size={17} />TikTok</ArtistLink>
               </div>
             </div>
           </div>
@@ -46,7 +47,7 @@ export default function Home() {
         <div className="footer-inner">
           <div className="booking-info">
             <h2 className="eyebrow" id="booking-title">Booking</h2>
-            <a className="email" href={artistLinks.email}>{artistLinks.email.slice(7)}</a>
+            <ArtistLink className="email" to="email">{artistLinks.email.slice(7)}</ArtistLink>
           </div>
           <div className="footer-meta">
             <p className="copyright">© {new Date().getFullYear()} Alexandrina Kushinchanova</p>
