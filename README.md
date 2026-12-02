@@ -10,7 +10,7 @@ On release day, paste the song’s public URL into `recordingUrl` in `src/conten
 
 ## Release analytics
 
-In Vercel’s Production environment, set `NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN` to the public project token and `NEXT_PUBLIC_POSTHOG_REGION` to `eu` or `us`, then redeploy. Vercel continues to measure traffic and speed. PostHog events are disabled when the token is absent.
+The footer’s Privacy & analytics link opens the browser’s opt-in setting. PostHog release events, Vercel Web Analytics and Speed Insights run only on opted-in visits. In Vercel’s Production environment, set `NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN` to the public project token and `NEXT_PUBLIC_POSTHOG_REGION` to `eu` or `us`, then redeploy. PostHog events are disabled when the token is absent.
 
 Use a PostHog funnel from `release_visit` to `teaser_start` to `teaser_complete` before release, or from `release_visit` to `listen_click` after release. Each page load gets a fresh ID held in memory, so these rates are per visit and each step counts once per visit. The silent homepage portrait has no playback tracking.
 

@@ -1,14 +1,11 @@
 "use client";
 
-import { useEffect } from "react";
 import { Play } from "lucide-react";
 import { release } from "@/content/site-content";
 import { recordReleaseEvent } from "@/lib/release-analytics";
 import { TeaserPlayer } from "./teaser-player";
 
 export function ReleaseCue() {
-  useEffect(() => { recordReleaseEvent("release_visit"); }, []);
-
   const label = (
     <>
       <span className="mini-disc" aria-hidden="true" />

@@ -1,6 +1,4 @@
 import type { Metadata } from "next";
-import { Analytics } from "@vercel/analytics/next";
-import { SpeedInsights } from "@vercel/speed-insights/next";
 import { release, siteMetadata } from "@/content/site-content";
 import "./globals.css";
 
@@ -31,8 +29,6 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <body>
         <a className="skip-link" href="#main-content">Skip to content</a>
         {children}
-        <Analytics />
-        <SpeedInsights />
       </body>
     </html>
   );

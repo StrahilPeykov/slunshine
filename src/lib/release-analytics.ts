@@ -1,4 +1,5 @@
 import { release } from "@/content/site-content";
+import { analyticsAllowed } from "./analytics-consent";
 
 type ReleaseEvent = "release_visit" | "teaser_start" | "teaser_complete" | "listen_click" | "booking_click" | "social_click";
 
@@ -22,8 +23,7 @@ function trafficSource() {
 export function recordReleaseEvent(event: ReleaseEvent, destination?: "youtube" | "tiktok" | "instagram") {
   const token = process.env.NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN;
   const key = destination ? `${event}:${destination}` : event;
-  if (!token || !globalThis.crypto?.randomUUID || recorded.has(key) || navigator.doNotTrack === "1" ||
-      (navigator as Navigator & { globalPrivacyControl?: boolean }).globalPrivacyControl) return;
+  if (!token || !globalThis.crypto?.randomUUID || recorded.has(key) || !analyticsAllowed()) return;
 
   const host = process.env.NEXT_PUBLIC_POSTHOG_REGION === "us" ? "us.i.posthog.com" : "eu.i.posthog.com";
   visitId ??= crypto.randomUUID();

@@ -183,6 +183,16 @@ footer:target .email { text-decoration: underline; text-decoration-color: #817b9
 .site-credit { margin-top: .25rem; font-size: .75rem; color: #a59dac; }
 .site-credit a { text-decoration: underline; text-decoration-color: #706979; text-underline-offset: .18em; }
 .site-credit a:is(:hover, :focus-visible) { color: var(--paper); text-decoration-color: currentColor; }
+.privacy-page { max-width: 40rem; margin: 0 auto; padding: clamp(2rem, 6vw, 5rem) var(--gutter); box-sizing: content-box; }
+.privacy-page a { color: var(--silver); text-decoration: underline; text-underline-offset: .2em; }
+.privacy-page h1 { margin: 2rem 0 1rem; font: 400 clamp(2rem, 6vw, 3rem)/1.15 var(--type); }
+.privacy-page h2 { margin: 1.6rem 0 .4rem; font: 400 1.4rem/1.25 var(--type); }
+.privacy-page p { font-size: 1.1rem; line-height: 1.5; }
+.privacy-page p + p { margin-top: .8rem; }
+.privacy-choice { margin-top: .8rem; }
+.privacy-choice label { display: inline-flex; align-items: center; gap: .65rem; min-height: 2.75rem; cursor: pointer; }
+.privacy-choice input { width: 1.15rem; height: 1.15rem; accent-color: var(--silver); }
+.privacy-choice [role="status"] { color: var(--silver); font-size: 1rem; }
 
 .screening {
   width: min(65rem, 94vw);

@@ -2,6 +2,7 @@ import { Instagram, Music2, Youtube } from "lucide-react";
 import { ReleaseCue } from "@/components/release-cue";
 import { ArtistLink } from "@/components/artist-link";
 import { HeroPortrait } from "@/components/hero-portrait";
+import { OptionalAnalytics } from "@/components/optional-analytics";
 import { artistLinks, release } from "@/content/site-content";
 
 export default function Home() {
@@ -55,10 +56,14 @@ export default function Home() {
           </div>
           <div className="footer-meta">
             <p className="copyright">© {new Date().getFullYear()} Alexandrina Kushinchanova</p>
-            <p className="site-credit">Site by <a href="https://strahil.dev/">Strahil Peykov</a></p>
+            <p className="site-credit">
+              {/* Use a new document so the preference page has no active analytics listeners. */}
+              <a href="/privacy">Privacy &amp; analytics</a><span aria-hidden="true"> · </span>Site by <a href="https://strahil.dev/">Strahil Peykov</a>
+            </p>
           </div>
         </div>
       </footer>
+      <OptionalAnalytics />
     </>
   );
 }
