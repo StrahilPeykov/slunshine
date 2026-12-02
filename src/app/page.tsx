@@ -1,5 +1,6 @@
 import { Instagram, Music2, Play, Youtube } from "lucide-react";
 import { TeaserPlayer } from "@/components/teaser-player";
+import { BookingContact } from "@/components/booking-contact";
 import { HeroPortrait } from "@/components/hero-portrait";
 import { artistLinks, release } from "@/content/site-content";
 
@@ -18,7 +19,7 @@ export default function Home() {
         <a className="signature" href="#single" aria-label="Ally home">Ally</a>
         <nav className="main-nav" aria-label="Main navigation">
           <a href="#artist">Artist</a>
-          <a href="#contact">Contact</a>
+          <BookingContact />
         </nav>
         <a className="channel-link" href={artistLinks.youtube} aria-label="Ally on YouTube">
           <Youtube aria-hidden="true" size={22} /><span>YouTube</span>
