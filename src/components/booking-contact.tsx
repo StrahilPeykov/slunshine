@@ -1,29 +1,36 @@
 "use client";
 
-import { useRef } from "react";
-import { X } from "lucide-react";
+import { useEffect, useRef } from "react";
 import { artistLinks } from "@/content/site-content";
 
 export function BookingContact() {
-  const dialog = useRef<HTMLDialogElement>(null);
+  const details = useRef<HTMLDetailsElement>(null);
+
+  useEffect(() => {
+    function closeOutside(event: Event) {
+      const panel = details.current;
+      if (panel?.open && event.target instanceof Node && !panel.contains(event.target)) panel.open = false;
+    }
+    document.addEventListener("pointerdown", closeOutside);
+    document.addEventListener("focusin", closeOutside);
+    return () => {
+      document.removeEventListener("pointerdown", closeOutside);
+      document.removeEventListener("focusin", closeOutside);
+    };
+  }, []);
 
   return (
-    <>
-      <a href={artistLinks.email} aria-haspopup="dialog" onClick={event => {
-        if (!dialog.current || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-        event.preventDefault();
-        dialog.current.showModal();
-      }}>Contact</a>
-      <dialog ref={dialog} className="booking" aria-labelledby="booking-title"
-        onClick={event => { if (event.target === event.currentTarget) dialog.current?.close(); }}>
-        <div className="booking-inner">
-          <h2 id="booking-title">Booking</h2>
-          <a className="email" href={artistLinks.email}>{artistLinks.email.slice(7)}</a>
-          <form method="dialog">
-            <button aria-label="Close booking panel"><X aria-hidden="true" /></button>
-          </form>
-        </div>
-      </dialog>
-    </>
+    <details ref={details} className="booking" onKeyDown={event => {
+      if (event.key === "Escape" && event.currentTarget.open) {
+        event.currentTarget.open = false;
+        event.currentTarget.querySelector("summary")?.focus();
+      }
+    }}>
+      <summary>Contact</summary>
+      <div className="booking-address">
+        <span>Booking</span>
+        <a href={artistLinks.email}>{artistLinks.email.slice(7)}</a>
+      </div>
+    </details>
   );
 }
