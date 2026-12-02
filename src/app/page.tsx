@@ -1,17 +1,9 @@
-import { Instagram, Music2, Play, Youtube } from "lucide-react";
-import { TeaserPlayer } from "@/components/teaser-player";
+import { Instagram, Music2, Youtube } from "lucide-react";
+import { ReleaseCue } from "@/components/release-cue";
 import { HeroPortrait } from "@/components/hero-portrait";
 import { artistLinks, release } from "@/content/site-content";
 
 export default function Home() {
-  const discLabel = (
-    <>
-      <span className="mini-disc" aria-hidden="true" />
-      <Play size={12} fill="currentColor" strokeWidth={1} aria-hidden="true" />
-      <span>{release.listenUrl ? <>Listen to <span lang="bg">{release.title}</span></> : "Watch teaser"}</span>
-    </>
-  );
-
   return (
     <>
       <header className="masthead">
@@ -32,14 +24,7 @@ export default function Home() {
               <img src="/release/lettering.webp" alt={release.title} width="1280" height="725" fetchPriority="high" />
             </h1>
             <p className="latin-title">{release.transliteration}</p>
-            <div className="release-cue">
-              <p className="timing">{release.timing}</p>
-              {release.listenUrl ? (
-                <a className="teaser-link" href={release.listenUrl}>{discLabel}</a>
-              ) : (
-                <TeaserPlayer>{discLabel}</TeaserPlayer>
-              )}
-            </div>
+            <ReleaseCue />
           </div>
         </section>
         <section className="artist" id="artist" aria-labelledby="artist-title">

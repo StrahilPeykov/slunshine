@@ -126,9 +126,8 @@ p, h1, h2, figure { margin: 0; }
   text-align: left;
 }
 .timing {
-  color: #e7d8f3;
-  font: italic 400 clamp(1.35rem, 1.85vw, 1.85rem)/1.2 var(--type);
-  letter-spacing: -.025em;
+  color: var(--silver);
+  font: 400 1rem/1.25 var(--type);
 }
 .teaser-link {
   display: inline-flex;
@@ -136,7 +135,7 @@ p, h1, h2, figure { margin: 0; }
   gap: .5rem;
   min-height: 2.75rem;
   color: #eee7f7;
-  font: 400 1rem/1.25 var(--type);
+  font: italic 400 clamp(1.4rem, 1.85vw, 1.85rem)/1.2 var(--type);
 }
 .teaser-link > span:last-child {
   text-decoration: underline;
@@ -248,7 +247,6 @@ footer:target .email { text-decoration: underline; text-decoration-color: #817b9
   .poster h1 img { max-height: 35dvh; }
   .latin-title { font-size: 1.25rem; }
   .release-cue { margin-top: .75rem; }
-  .timing { font-size: 1.35rem; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .poster h1::before, .poster-content:has(.teaser-link:is(:hover, :focus-visible)) h1::after {
