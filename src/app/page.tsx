@@ -2,6 +2,7 @@ import { Instagram, Music2, Youtube } from "lucide-react";
 import { ReleaseCue } from "@/components/release-cue";
 import { ArtistLink } from "@/components/artist-link";
 import { HeroPortrait } from "@/components/hero-portrait";
+import { SongLettering } from "@/components/song-lettering";
 import { OptionalAnalytics } from "@/components/optional-analytics";
 import { artistLinks, release } from "@/content/site-content";
 
@@ -25,10 +26,7 @@ export default function Home() {
           <HeroPortrait />
           <div className="poster-content">
             <h1 id="song-title" lang="bg">
-              <picture>
-                <source media="(max-width: 650px)" srcSet="/release/lettering-768.webp" />
-                <img src="/release/lettering.webp" alt={release.title} width="1280" height="725" />
-              </picture>
+              <SongLettering title={release.title} />
             </h1>
             <p className="latin-title">{release.transliteration}</p>
             <ReleaseCue />

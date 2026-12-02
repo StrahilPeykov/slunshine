@@ -101,9 +101,15 @@ p, h1, h2, figure { margin: 0; }
   left: .7vw;
 }
 .eyebrow { font-size: .875rem; font-weight: 500; letter-spacing: .15em; text-transform: uppercase; }
-.poster h1 { --lettering-mask: url("/release/lettering.webp"); position: relative; margin: clamp(1rem, 2.6vh, 2.5rem) 0 .35rem; }
-.poster h1 picture { display: block; }
-.poster h1 img { display: block; width: 100%; height: auto; max-height: 43dvh; object-fit: contain; }
+.poster h1 { margin: clamp(1rem, 2.6vh, 2.5rem) 0 .35rem; }
+.song-lettering {
+  --max-height: 43dvh;
+  position: relative;
+  display: block;
+  width: min(100%, calc(var(--max-height) * 1280 / 725));
+  margin-inline: auto;
+}
+.song-lettering img { display: block; width: 100%; height: auto; }
 .latin-title {
   font: 400 clamp(1.1rem, 1.3vw, 1.35rem)/1.35 var(--type);
   font-variant-caps: small-caps;
@@ -232,7 +238,6 @@ footer:target .email { text-decoration: underline; text-decoration-color: #817b9
 }
 @media (max-width: 850px) { .artist-inner { gap: 2.5rem; } }
 @media (max-width: 650px) {
-  .poster h1 { --lettering-mask: url("/release/lettering-768.webp"); }
   .masthead { height: 4.75rem; grid-template-columns: auto 1fr auto; gap: .9rem; }
   .signature { font-size: clamp(2.75rem, 12vw, 3.7rem); }
   .main-nav { justify-content: center; gap: clamp(.6rem, 2.5vw, 1.4rem); }
@@ -260,22 +265,41 @@ footer:target .email { text-decoration: underline; text-decoration-color: #817b9
   .poster { padding-block: 4rem .5rem; }
   .poster-content { width: min(52vw, 45rem); }
   .poster h1 { margin: 0; }
-  .poster h1 img { max-height: 35dvh; }
+  .song-lettering { --max-height: 35dvh; }
   .latin-title { font-size: 1.25rem; }
   .release-cue { margin-top: .75rem; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .poster h1::before, .poster-content:has(.teaser-link:is(:hover, :focus-visible)) h1::after {
+  .song-lettering[data-ready]::before, .song-lettering[data-ready]::after {
     content: "";
     position: absolute;
-    inset: 0;
+    width: 11%;
+    aspect-ratio: 1;
     pointer-events: none;
-    mask: var(--lettering-mask) center / contain no-repeat;
-    background: linear-gradient(112deg, transparent 44%, #e2dcff66 49%, #fff7f0cc 50%, transparent 54%) 120% center / 250% 100% no-repeat;
+    opacity: 0;
+    background:
+      radial-gradient(ellipse 45% 2% at center, #fffaff, transparent),
+      radial-gradient(ellipse 2% 26% at center, #f3eaffbb, transparent),
+      radial-gradient(circle closest-side, #eee4ff99, #e3d3ff32 30%, transparent 72%);
+    transform: translate(-50%, -50%) rotate(60deg);
   }
-  .poster h1::before { animation: silver-pass 2.2s .3s both ease-in-out; }
-  .poster-content:has(.teaser-link:is(:hover, :focus-visible)) h1::after { animation: silver-pass 1.3s both reverse ease-in-out; }
-  @keyframes silver-pass { from { background-position-x: 120%; } to { background-position-x: -20%; } }
+  /* The upper curl of the Л and the tip of the lower flourish in the artwork. */
+  .song-lettering[data-ready]::before {
+    left: 22.34%;
+    top: 18.5%;
+    --peak: .9;
+    animation: lettering-glint .9s .35s ease-in-out;
+  }
+  .song-lettering[data-ready]::after {
+    left: 93.28%;
+    top: 84.25%;
+    --peak: .6;
+    animation: lettering-glint .72s 1.16s ease-in-out;
+  }
+  @keyframes lettering-glint {
+    0%, 100% { opacity: 0; }
+    50% { opacity: var(--peak); }
+  }
   .screening[open] { animation: screening-in .24s ease-out; }
   @keyframes screening-in { from { opacity: .4; transform: translateY(.5rem); } }
 }
