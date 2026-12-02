@@ -1,10 +1,4 @@
 @font-face {
-  font-family: Italiana;
-  src: url("/fonts/italiana-regular.ttf") format("truetype");
-  font-weight: 400;
-  font-display: swap;
-}
-@font-face {
   font-family: Spectral;
   src: url("/fonts/spectral-regular.woff2") format("woff2");
   font-weight: 400;
@@ -26,7 +20,6 @@
   --line: rgb(211 202 228 / 25%);
   --gutter: clamp(1.25rem, 5vw, 5.25rem);
   --type: Spectral, Georgia, serif;
-  --signature: Italiana, Georgia, serif;
   font-family: var(--type);
 }
 * { box-sizing: border-box; }
@@ -54,10 +47,10 @@ p, h1, h2, figure { margin: 0; }
   border-bottom: 1px solid var(--line);
 }
 .signature {
-  font: 400 3.5rem/1 var(--signature);
+  font-size: 3.75rem;
   justify-self: start;
-  padding-right: .12em;
 }
+.wordmark { display: block; height: 1em; width: auto; }
 .main-nav, .channel-link, .artist-links, .artist-links a { display: flex; align-items: center; }
 .main-nav { gap: clamp(1.2rem, 3.1vw, 3.3rem); }
 .main-nav > a, .channel-link, .artist-links a, .source-link { font-size: 1rem; }
@@ -176,7 +169,7 @@ p, h1, h2, figure { margin: 0; }
   padding-block: clamp(2.5rem, 5vw, 4.5rem);
 }
 .artist-photo { display: block; width: 100%; height: auto; }
-.artist-copy h2 { font: 400 clamp(4.5rem, 7vw, 7rem)/1.1 var(--signature); margin-bottom: .6rem; }
+.artist-copy h2 { font-size: clamp(4.5rem, 7vw, 7rem); margin-bottom: 1.1rem; }
 .artist-copy > p { max-width: 34ch; font: 400 clamp(1.25rem, 1.7vw, 1.7rem)/1.45 var(--type); }
 .artist-links { flex-wrap: wrap; gap: .5rem 1.65rem; margin-top: 2rem; }
 .artist-links a { gap: .6rem; padding-block: .6rem; border-bottom: 1px solid var(--line); }

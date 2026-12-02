@@ -8,7 +8,9 @@ export default function Home() {
   return (
     <>
       <header className="masthead">
-        <a className="signature" href="#single" aria-label="Ally home">Ally</a>
+        <a className="signature" href="#single" aria-label="Ally home">
+          <img className="wordmark" src="/release/ally-wordmark.png" width="854" height="600" alt="" />
+        </a>
         <nav className="main-nav" aria-label="Main navigation">
           <a href="#artist">Artist</a>
           <a href="#contact">Contact</a>
@@ -32,7 +34,9 @@ export default function Home() {
           <div className="artist-inner">
             <img className="artist-photo" src="/release/ally-in-blue.webp" width="1600" height="897" loading="lazy" alt="Ally in a white dress, one hand raised to her face, framed by translucent blue drapes" />
             <div className="artist-copy">
-              <h2 id="artist-title">Ally</h2>
+              <h2 id="artist-title">
+                <img className="wordmark" src="/release/ally-wordmark.png" width="854" height="600" alt="Ally" />
+              </h2>
               <p>Ally is an up-and-coming R&amp;B and pop artist developing a new style for the Bulgarian music scene.</p>
               <div className="artist-links">
                 <ArtistLink to="youtube"><Youtube aria-hidden="true" size={20} />YouTube</ArtistLink>
