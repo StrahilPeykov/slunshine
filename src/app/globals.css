@@ -101,7 +101,8 @@ p, h1, h2, figure { margin: 0; }
   left: .7vw;
 }
 .eyebrow { font-size: .875rem; font-weight: 500; letter-spacing: .15em; text-transform: uppercase; }
-.poster h1 { position: relative; margin: clamp(1rem, 2.6vh, 2.5rem) 0 .35rem; }
+.poster h1 { --lettering-mask: url("/release/lettering.webp"); position: relative; margin: clamp(1rem, 2.6vh, 2.5rem) 0 .35rem; }
+.poster h1 picture { display: block; }
 .poster h1 img { display: block; width: 100%; height: auto; max-height: 43dvh; object-fit: contain; }
 .latin-title {
   font: 400 clamp(1.1rem, 1.3vw, 1.35rem)/1.35 var(--type);
@@ -231,6 +232,7 @@ footer:target .email { text-decoration: underline; text-decoration-color: #817b9
 }
 @media (max-width: 850px) { .artist-inner { gap: 2.5rem; } }
 @media (max-width: 650px) {
+  .poster h1 { --lettering-mask: url("/release/lettering-768.webp"); }
   .masthead { height: 4.75rem; grid-template-columns: auto 1fr auto; gap: .9rem; }
   .signature { font-size: clamp(2.75rem, 12vw, 3.7rem); }
   .main-nav { justify-content: center; gap: clamp(.6rem, 2.5vw, 1.4rem); }
@@ -268,7 +270,7 @@ footer:target .email { text-decoration: underline; text-decoration-color: #817b9
     position: absolute;
     inset: 0;
     pointer-events: none;
-    mask: url("/release/lettering.webp") center / contain no-repeat;
+    mask: var(--lettering-mask) center / contain no-repeat;
     background: linear-gradient(112deg, transparent 44%, #e2dcff66 49%, #fff7f0cc 50%, transparent 54%) 120% center / 250% 100% no-repeat;
   }
   .poster h1::before { animation: silver-pass 2.2s .3s both ease-in-out; }

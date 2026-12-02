@@ -10,7 +10,7 @@ export default function Home() {
     <>
       <header className="masthead">
         <a className="signature" href="#single" aria-label="Ally home">
-          <img className="wordmark" src="/release/ally-wordmark.png" width="854" height="600" alt="" />
+          <img className="wordmark" src="/release/ally-wordmark-320.webp" width="854" height="600" alt="" />
         </a>
         <nav className="main-nav" aria-label="Main navigation">
           <a href="#artist">Artist</a>
@@ -25,7 +25,10 @@ export default function Home() {
           <HeroPortrait />
           <div className="poster-content">
             <h1 id="song-title" lang="bg">
-              <img src="/release/lettering.webp" alt={release.title} width="1280" height="725" fetchPriority="high" />
+              <picture>
+                <source media="(max-width: 650px)" srcSet="/release/lettering-768.webp" />
+                <img src="/release/lettering.webp" alt={release.title} width="1280" height="725" />
+              </picture>
             </h1>
             <p className="latin-title">{release.transliteration}</p>
             <ReleaseCue />
@@ -33,10 +36,17 @@ export default function Home() {
         </section>
         <section className="artist" id="artist" aria-labelledby="artist-title">
           <div className="artist-inner">
-            <img className="artist-photo" src="/release/ally-in-blue.webp" width="1600" height="897" loading="lazy" alt="Ally in a white dress, one hand raised to her face, framed by translucent blue drapes" />
+            <img
+              className="artist-photo"
+              src="/release/ally-in-blue.webp"
+              srcSet="/release/ally-in-blue-480.webp 480w, /release/ally-in-blue-800.webp 800w, /release/ally-in-blue-1200.webp 1200w, /release/ally-in-blue.webp 1600w"
+              sizes="auto, (max-width: 650px) 90vw, (max-width: 1280px) 52vw, 700px"
+              width="1600" height="897" loading="lazy"
+              alt="Ally in a white dress, one hand raised to her face, framed by translucent blue drapes"
+            />
             <div className="artist-copy">
               <h2 id="artist-title">
-                <img className="wordmark" src="/release/ally-wordmark.png" width="854" height="600" alt="Ally" />
+                <img className="wordmark" src="/release/ally-wordmark-320.webp" width="854" height="600" alt="Ally" />
               </h2>
               <p>Ally is an up-and-coming R&amp;B and pop artist developing a new style for the Bulgarian music scene.</p>
               <div className="artist-links">
