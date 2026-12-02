@@ -1,6 +1,5 @@
 import { Instagram, Music2, Play, Youtube } from "lucide-react";
 import { TeaserPlayer } from "@/components/teaser-player";
-import { BookingContact } from "@/components/booking-contact";
 import { HeroPortrait } from "@/components/hero-portrait";
 import { artistLinks, release } from "@/content/site-content";
 
@@ -19,7 +18,7 @@ export default function Home() {
         <a className="signature" href="#single" aria-label="Ally home">Ally</a>
         <nav className="main-nav" aria-label="Main navigation">
           <a href="#artist">Artist</a>
-          <BookingContact />
+          <a href="#contact">Contact</a>
         </nav>
         <a className="channel-link" href={artistLinks.youtube} aria-label="Ally on YouTube">
           <Youtube aria-hidden="true" size={22} /><span>YouTube</span>
@@ -58,9 +57,12 @@ export default function Home() {
           </div>
         </section>
       </main>
-      <footer id="contact">
+      <footer id="contact" aria-labelledby="booking-title">
         <div className="footer-inner">
-          <div><p className="eyebrow">Contact</p><a className="email" href={artistLinks.email}>{artistLinks.email.slice(7)}</a></div>
+          <div className="booking-info">
+            <h2 className="eyebrow" id="booking-title">Booking</h2>
+            <a className="email" href={artistLinks.email}>{artistLinks.email.slice(7)}</a>
+          </div>
           <div className="footer-meta">
             <p className="copyright">© {new Date().getFullYear()} Alexandrina Kushinchanova</p>
             <p className="site-credit">Site by <a href="https://strahil.dev/">Strahil Peykov</a></p>
