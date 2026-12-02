@@ -18,6 +18,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteMetadata.siteUrl),
   title: siteMetadata.title,
   description,
+  icons: { icon: { url: "/favicon.png", type: "image/png", sizes: "96x96" } },
   authors: [{ name: siteMetadata.author }],
   alternates: { canonical: "/" },
   openGraph: { type: "website", url: "/", siteName: "Ally", title: siteMetadata.title, description, images: [shareImage] },
