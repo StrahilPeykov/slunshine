@@ -103,15 +103,13 @@ p, h1, h2, figure { margin: 0; }
 .eyebrow { font-size: .875rem; font-weight: 500; letter-spacing: .15em; text-transform: uppercase; }
 .poster h1 {
   --max-height: 43dvh;
-  --lettering-width: min(100%, calc(var(--max-height) * 1280 / 725));
   --lettering-mask: url("/release/lettering.webp");
-  position: relative;
   margin: clamp(1rem, 2.6vh, 2.5rem) 0 .35rem;
 }
 .song-lettering {
   position: relative;
   display: block;
-  width: var(--lettering-width);
+  width: min(100%, calc(var(--max-height) * 1280 / 725));
   margin-inline: auto;
 }
 .song-lettering img { display: block; width: 100%; height: auto; }
@@ -275,52 +273,30 @@ footer:target .email { text-decoration: underline; text-decoration-color: #817b9
   .release-cue { margin-top: .75rem; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .poster h1:has(.song-lettering[data-ready])::before,
-  .poster-content:has(.teaser-link:is(:hover, :focus-visible)) h1:has(.song-lettering[data-ready])::after {
+  .song-lettering[data-ready]::before,
+  .poster-content:has(.teaser-link:is(:hover, :focus-visible)) .song-lettering[data-ready]::after {
     content: "";
     position: absolute;
     z-index: 1;
     inset: 0;
-    width: var(--lettering-width);
-    margin-inline: auto;
     pointer-events: none;
-    mask: var(--lettering-mask) center / contain no-repeat;
-    background: linear-gradient(112deg, transparent 44%, #e2dcff66 49%, #fff7f0cc 50%, transparent 54%) 120% center / 250% 100% no-repeat;
+    /* Highlight the painted reflections inside the same moving band as the lettering. */
+    background:
+      radial-gradient(ellipse 3.5% 6% at 22.2% 18.9%, white, transparent),
+      radial-gradient(ellipse 2.7% 4.8% at 93.75% 83.8%, #f7efffd9, transparent),
+      #fff7f0c4;
+    mask:
+      var(--lettering-mask) 0 0 / 100% 100% no-repeat,
+      linear-gradient(112deg, transparent 44%, #0007 49%, black 50%, transparent 54%) 120% center / 250% 100% no-repeat;
+    mask-composite: intersect;
   }
-  .poster h1::before { animation: silver-pass 2.2s .3s both ease-in-out; }
-  .poster-content:has(.teaser-link:is(:hover, :focus-visible)) h1::after {
+  .song-lettering[data-ready]::before { animation: silver-pass 2.2s .3s both ease-in-out; }
+  .poster-content:has(.teaser-link:is(:hover, :focus-visible)) .song-lettering[data-ready]::after {
     animation: silver-pass 1.3s both reverse ease-in-out;
   }
-  @keyframes silver-pass { from { background-position-x: 120%; } to { background-position-x: -20%; } }
-  .song-lettering[data-ready]::before, .song-lettering[data-ready]::after {
-    content: "";
-    position: absolute;
-    width: 11%;
-    aspect-ratio: 1;
-    pointer-events: none;
-    opacity: 0;
-    background:
-      radial-gradient(ellipse 45% 2% at center, #fffaff, transparent),
-      radial-gradient(ellipse 2% 26% at center, #f3eaffbb, transparent),
-      radial-gradient(circle closest-side, #eee4ff99, #e3d3ff32 30%, transparent 72%);
-    transform: translate(-50%, -50%) rotate(60deg);
-  }
-  /* The upper curl of the Л and the tip of the lower flourish in the artwork. */
-  .song-lettering[data-ready]::before {
-    left: 22.34%;
-    top: 18.5%;
-    --peak: .9;
-    animation: lettering-glint .9s .73s ease-in-out;
-  }
-  .song-lettering[data-ready]::after {
-    left: 93.28%;
-    top: 84.25%;
-    --peak: .6;
-    animation: lettering-glint .72s 1.37s ease-in-out;
-  }
-  @keyframes lettering-glint {
-    0%, 100% { opacity: 0; }
-    50% { opacity: var(--peak); }
+  @keyframes silver-pass {
+    from { mask-position: 0 0, 120% center; }
+    to { mask-position: 0 0, -20% center; }
   }
   .screening[open] { animation: screening-in .24s ease-out; }
   @keyframes screening-in { from { opacity: .4; transform: translateY(.5rem); } }
