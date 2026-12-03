@@ -63,7 +63,8 @@ p, h1, h2, figure { margin: 0; }
   isolation: isolate;
   overflow: hidden;
   min-height: 100vh;
-  min-height: 100dvh;
+  /* Keep the opening composition steady as mobile browser controls retract. */
+  min-height: 100svh;
   display: flex;
   align-items: center;
   padding: 8.15rem var(--gutter) 4.2rem;
@@ -102,9 +103,9 @@ p, h1, h2, figure { margin: 0; }
 }
 .eyebrow { font-size: .875rem; font-weight: 500; letter-spacing: .15em; text-transform: uppercase; }
 .poster h1 {
-  --max-height: 43dvh;
+  --max-height: 43svh;
   --lettering-mask: url("/release/lettering.webp");
-  margin: clamp(1rem, 2.6vh, 2.5rem) 0 .35rem;
+  margin: clamp(1rem, 2.6svh, 2.5rem) 0 .35rem;
 }
 .song-lettering {
   position: relative;
@@ -125,7 +126,7 @@ p, h1, h2, figure { margin: 0; }
   position: relative;
   width: fit-content;
   max-width: 100%;
-  margin: clamp(1.6rem, 4vh, 3rem) auto 0;
+  margin: clamp(1.6rem, 4svh, 3rem) auto 0;
   padding-left: calc(var(--disc-size) + 1rem);
   text-align: left;
 }
@@ -254,13 +255,13 @@ footer:target .email { text-decoration: underline; text-decoration-color: #817b9
   .footer-meta { text-align: start; }
 }
 @media (max-width: 650px) and (orientation: portrait) {
-  .poster { align-items: flex-end; justify-content: center; padding: clamp(5rem, 36dvh, 21rem) var(--gutter) clamp(1rem, 4dvh, 2.7rem); }
+  .poster { align-items: flex-end; justify-content: center; padding: clamp(5rem, 36svh, 21rem) var(--gutter) clamp(1rem, 4svh, 2.7rem); }
   .portrait { inset: 0 0 auto; width: 100%; height: 58%; mask-image: linear-gradient(#000 57%, transparent 100%); }
   .portrait img, .portrait-motion { object-position: center 40%; }
   .poster::before { background-position: 35% center; }
   .poster::after { background: linear-gradient(180deg, rgb(9 11 18 / 42%), transparent 20%, transparent 70%, rgb(9 11 18 / 30%)); }
   .poster-content { left: 0; width: min(100%, 24rem); }
-  .poster h1 { margin: .75rem auto .2rem; width: min(94%, 50dvh); }
+  .poster h1 { margin: .75rem auto .2rem; width: min(94%, 50svh); }
   .latin-title { font-size: 1.1rem; }
   .release-cue { margin-top: 1.6rem; padding-left: calc(var(--disc-size) + .75rem); }
 }
@@ -269,7 +270,7 @@ footer:target .email { text-decoration: underline; text-decoration-color: #817b9
   .signature { font-size: 2.85rem; }
   .poster { padding-block: 4rem .5rem; }
   .poster-content { width: min(52vw, 45rem); }
-  .poster h1 { --max-height: 35dvh; margin: 0; }
+  .poster h1 { --max-height: 35svh; margin: 0; }
   .latin-title { font-size: 1.25rem; }
   .release-cue { margin-top: .75rem; }
 }
