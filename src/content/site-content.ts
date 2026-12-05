@@ -12,7 +12,7 @@ export const release = {
   title: "Любов, любов",
   transliteration: "Lyubov, Lyubov",
   listenUrl,
-  timing: listenUrl ? "Out now" : "Out 6 December",
+  timing: listenUrl ? "Out now" : "Out 6 December at noon EET",
   video: "/release/lyubov-lyubov-teaser.mp4",
   originalPost: "https://www.instagram.com/p/DgNuhXFI76B/",
 } as const;
