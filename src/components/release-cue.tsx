@@ -29,7 +29,8 @@ export function ReleaseCue({ initiallyReleased }: { initiallyReleased: boolean }
   return (
     <div className="release-cue">
       {released ? (
-        <a className="teaser-link" href={release.listenUrl} onClick={() => recordReleaseEvent("listen_click")}
+        <a className="teaser-link" href={release.listenUrl} target="_blank" rel="noopener"
+          title="Opens YouTube in a new tab" onClick={() => recordReleaseEvent("listen_click")}
           onAuxClick={event => { if (event.button === 1) recordReleaseEvent("listen_click"); }}>
           {label}
         </a>
