@@ -164,8 +164,13 @@ p, h1, h2, figure { margin: 0; }
   transform: translateY(-50%) rotate(-14deg);
   transition: transform .45s ease-out;
 }
-.teaser-link:is(:hover, :focus-visible) .mini-disc { transform: translateY(-50%) rotate(16deg); }
-.teaser-link:is(:hover, :focus-visible) > span:last-child { text-decoration-color: currentColor; }
+.teaser-link:is(:active, :focus-visible) > span:last-child { text-decoration-color: currentColor; }
+@media (hover: none) {
+  .teaser-link { -webkit-tap-highlight-color: transparent; }
+}
+@media (hover: hover) {
+  .teaser-link:hover > span:last-child { text-decoration-color: currentColor; }
+}
 
 .artist {
   scroll-margin-block-start: max(0px, calc(100svh - 28rem));
@@ -276,8 +281,15 @@ footer:target .email { text-decoration: underline; text-decoration-color: #817b9
 }
 @media (prefers-reduced-motion: no-preference) {
   .song-lettering[data-ready] { --pass: silver-pass 2.2s .3s ease-in-out; }
-  .poster-content:has(.teaser-link:is(:hover, :focus-visible)) .song-lettering[data-ready] {
+  .teaser-link:focus-visible .mini-disc { transform: translateY(-50%) rotate(16deg); }
+  .poster-content:has(.teaser-link:focus-visible) .song-lettering[data-ready] {
     --return-pass: silver-pass 1.3s reverse ease-in-out;
+  }
+  @media (hover: hover) {
+    .teaser-link:hover .mini-disc { transform: translateY(-50%) rotate(16deg); }
+    .poster-content:has(.teaser-link:hover) .song-lettering[data-ready] {
+      --return-pass: silver-pass 1.3s reverse ease-in-out;
+    }
   }
   .song-lettering[data-ready]::before, .song-lettering[data-ready] picture::before,
   .song-lettering[data-ready]::after, .song-lettering[data-ready] picture::after {
@@ -317,5 +329,4 @@ footer:target .email { text-decoration: underline; text-decoration-color: #817b9
   html { scroll-behavior: auto; }
   .mini-disc { transition: none; }
   .portrait-motion { display: none; }
-  .teaser-link:is(:hover, :focus-visible) .mini-disc { transform: translateY(-50%) rotate(-14deg); }
 }

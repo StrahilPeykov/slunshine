@@ -4,7 +4,7 @@ export const siteMetadata = {
   author: "Alexandrina Kushinchanova",
 } as const;
 
-const recordingUrl = "https://youtu.be/5sCjwZQQ17M";
+const recordingUrl = "https://www.youtube.com/watch?v=5sCjwZQQ17M";
 const listenUrl = recordingUrl.trim();
 
 export const release = {
