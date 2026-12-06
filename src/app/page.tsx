@@ -4,7 +4,10 @@ import { ArtistLink } from "@/components/artist-link";
 import { HeroPortrait } from "@/components/hero-portrait";
 import { SongLettering } from "@/components/song-lettering";
 import { OptionalAnalytics } from "@/components/optional-analytics";
-import { artistLinks, release } from "@/content/site-content";
+import { artistLinks, isReleased, release } from "@/content/site-content";
+
+// Refresh the pre-rendered page and link previews across the premiere.
+export const revalidate = 60;
 
 export default function Home() {
   return (
@@ -29,7 +32,7 @@ export default function Home() {
               <SongLettering title={release.title} />
             </h1>
             <p className="latin-title">{release.transliteration}</p>
-            <ReleaseCue />
+            <ReleaseCue initiallyReleased={isReleased()} />
           </div>
         </section>
         <section className="artist" id="artist" aria-labelledby="artist-title">

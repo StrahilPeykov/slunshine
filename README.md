@@ -6,7 +6,7 @@ Use Node.js 22 and npm. Run `npm ci`, then `npm run dev` for local development. 
 
 Release wording and official links live in `src/content/site-content.ts`. The campaign artwork and self-hosted teaser are in `public/release`.
 
-On release day, paste the song’s public URL into `recordingUrl` in `src/content/site-content.ts` and redeploy. The silver disc will link directly to the song, and the homepage and share descriptions will announce the release. Clear the URL to restore the teaser.
+The silver disc switches from the teaser to the official video at the configured premiere time, including for visitors who already have the page open. The song URL, premiere time and announcement are in `src/content/site-content.ts`. Clear the URL and redeploy to restore the teaser.
 
 ## Release analytics
 

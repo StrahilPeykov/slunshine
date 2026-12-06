@@ -4,18 +4,22 @@ export const siteMetadata = {
   author: "Alexandrina Kushinchanova",
 } as const;
 
-// Paste the public song link here on release day. An empty value keeps the teaser.
-const recordingUrl = "";
+const recordingUrl = "https://youtu.be/5sCjwZQQ17M";
 const listenUrl = recordingUrl.trim();
 
 export const release = {
   title: "Любов, любов",
   transliteration: "Lyubov, Lyubov",
   listenUrl,
-  timing: listenUrl ? "Out now" : "Out 6 December at noon EET",
+  premiereAt: Date.parse("2026-12-06T12:00:00+02:00"),
+  announcement: "Out 6 December at noon EET",
   video: "/release/lyubov-lyubov-teaser.mp4",
   originalPost: "https://www.instagram.com/p/DgNuhXFI76B/",
 } as const;
+
+export function isReleased() {
+  return Boolean(release.listenUrl) && Date.now() >= release.premiereAt;
+}
 
 export const artistLinks = {
   youtube: "https://www.youtube.com/@AllyOfficialMusic",

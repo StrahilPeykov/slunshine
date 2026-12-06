@@ -1,4 +1,4 @@
-import { release } from "@/content/site-content";
+import { isReleased, release } from "@/content/site-content";
 import { analyticsAllowed } from "./analytics-consent";
 
 type ReleaseEvent = "release_visit" | "teaser_start" | "teaser_complete" | "listen_click" | "booking_click" | "social_click";
@@ -34,7 +34,7 @@ export function recordReleaseEvent(event: ReleaseEvent, destination?: "youtube" 
     event,
     properties: {
       release: release.transliteration,
-      phase: release.listenUrl ? "released" : "teaser",
+      phase: isReleased() ? "released" : "teaser",
       source: trafficSource(),
       destination,
       placement: placement && ["bio", "story", "description"].includes(placement) ? placement : "unspecified",
