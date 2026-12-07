@@ -4,14 +4,14 @@ export const siteMetadata = {
   author: "Alexandrina Kushinchanova",
 } as const;
 
-const recordingUrl = "https://www.youtube.com/watch?v=5sCjwZQQ17M";
+const recordingUrl = "https://open.spotify.com/track/73YVINwJQCHx3N0Ub1TuAQ";
 const listenUrl = recordingUrl.trim();
 
 export const release = {
   title: "Любов, любов",
   transliteration: "Lyubov, Lyubov",
   listenUrl,
-  spotifyUrl: "https://open.spotify.com/track/73YVINwJQCHx3N0Ub1TuAQ",
+  musicVideoUrl: "https://www.youtube.com/watch?v=5sCjwZQQ17M",
   premiereAt: Date.parse("2026-12-06T12:00:00+02:00"),
   announcement: "Out 6 December at noon EET",
   video: "/release/lyubov-lyubov-teaser.mp4",

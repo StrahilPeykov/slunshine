@@ -22,7 +22,7 @@ export function ReleaseCue({ initiallyReleased }: { initiallyReleased: boolean }
     <>
       <span className="mini-disc" aria-hidden="true" />
       <Play size={12} fill="currentColor" strokeWidth={1} aria-hidden="true" />
-      <span>{released ? <>Listen to <span lang="bg">{release.title}</span></> : "Play teaser"}</span>
+      <span>{released ? "Listen on Spotify" : "Play teaser"}</span>
     </>
   );
 
@@ -30,19 +30,17 @@ export function ReleaseCue({ initiallyReleased }: { initiallyReleased: boolean }
     <div className="release-cue">
       {released ? (
         <a className="teaser-link" href={release.listenUrl} target="_blank" rel="noopener"
-          title="Opens YouTube in a new tab" onClick={() => recordReleaseEvent("listen_click", "youtube")}
-          onAuxClick={event => { if (event.button === 1) recordReleaseEvent("listen_click", "youtube"); }}>
+          title="Opens Spotify in a new tab" onClick={() => recordReleaseEvent("listen_click", "spotify")}
+          onAuxClick={event => { if (event.button === 1) recordReleaseEvent("listen_click", "spotify"); }}>
           {label}
         </a>
       ) : <TeaserPlayer>{label}</TeaserPlayer>}
       <p className="timing">{released ? (
-        <>Out now <span aria-hidden="true">·</span>{" "}
-          <a className="spotify-link" href={release.spotifyUrl} target="_blank" rel="noopener"
-            title="Opens Spotify in a new tab" onClick={() => recordReleaseEvent("listen_click", "spotify")}
-            onAuxClick={event => { if (event.button === 1) recordReleaseEvent("listen_click", "spotify"); }}>
-            Listen on Spotify
-          </a>
-        </>
+        <a className="watch-link" href={release.musicVideoUrl} target="_blank" rel="noopener"
+          title="Opens YouTube in a new tab" onClick={() => recordReleaseEvent("listen_click", "youtube")}
+          onAuxClick={event => { if (event.button === 1) recordReleaseEvent("listen_click", "youtube"); }}>
+          Watch on YouTube
+        </a>
       ) : release.announcement}</p>
     </div>
   );
