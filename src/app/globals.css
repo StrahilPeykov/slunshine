@@ -143,6 +143,7 @@ p, h1, h2, figure { margin: 0; }
   color: #eee7f7;
   font: italic 400 clamp(1.4rem, 1.85vw, 1.85rem)/1.2 var(--type);
 }
+.spotify-link { display: inline-block; padding-block: .15em; text-decoration: underline; text-underline-offset: .18em; }
 .teaser-link > span:last-child {
   text-decoration: underline;
   text-decoration-color: #a99bb8;

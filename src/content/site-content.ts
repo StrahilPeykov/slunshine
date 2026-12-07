@@ -11,6 +11,7 @@ export const release = {
   title: "Любов, любов",
   transliteration: "Lyubov, Lyubov",
   listenUrl,
+  spotifyUrl: "https://open.spotify.com/track/73YVINwJQCHx3N0Ub1TuAQ",
   premiereAt: Date.parse("2026-12-06T12:00:00+02:00"),
   announcement: "Out 6 December at noon EET",
   video: "/release/lyubov-lyubov-teaser.mp4",

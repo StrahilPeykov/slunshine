@@ -20,7 +20,7 @@ function trafficSource() {
   return host === "youtu.be" ? "youtube" : "other";
 }
 
-export function recordReleaseEvent(event: ReleaseEvent, destination?: "youtube" | "tiktok" | "instagram") {
+export function recordReleaseEvent(event: ReleaseEvent, destination?: "youtube" | "tiktok" | "instagram" | "spotify") {
   const token = process.env.NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN;
   const key = destination ? `${event}:${destination}` : event;
   if (!token || !globalThis.crypto?.randomUUID || recorded.has(key) || !analyticsAllowed()) return;

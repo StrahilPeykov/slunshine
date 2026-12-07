@@ -30,12 +30,20 @@ export function ReleaseCue({ initiallyReleased }: { initiallyReleased: boolean }
     <div className="release-cue">
       {released ? (
         <a className="teaser-link" href={release.listenUrl} target="_blank" rel="noopener"
-          title="Opens YouTube in a new tab" onClick={() => recordReleaseEvent("listen_click")}
-          onAuxClick={event => { if (event.button === 1) recordReleaseEvent("listen_click"); }}>
+          title="Opens YouTube in a new tab" onClick={() => recordReleaseEvent("listen_click", "youtube")}
+          onAuxClick={event => { if (event.button === 1) recordReleaseEvent("listen_click", "youtube"); }}>
           {label}
         </a>
       ) : <TeaserPlayer>{label}</TeaserPlayer>}
-      <p className="timing">{released ? "Out now" : release.announcement}</p>
+      <p className="timing">{released ? (
+        <>Out now <span aria-hidden="true">·</span>{" "}
+          <a className="spotify-link" href={release.spotifyUrl} target="_blank" rel="noopener"
+            title="Opens Spotify in a new tab" onClick={() => recordReleaseEvent("listen_click", "spotify")}
+            onAuxClick={event => { if (event.button === 1) recordReleaseEvent("listen_click", "spotify"); }}>
+            Listen on Spotify
+          </a>
+        </>
+      ) : release.announcement}</p>
     </div>
   );
 }
