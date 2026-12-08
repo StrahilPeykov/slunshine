@@ -1,6 +1,6 @@
 export const siteMetadata = {
   siteUrl: "https://slunshine.com",
-  title: "Ally | Любов, любов (Lyubov, Lyubov)",
+  title: "Ally | Любов, любов (Lubov, Lubov)",
   author: "Alexandrina Kushinchanova",
 } as const;
 
@@ -9,12 +9,12 @@ const listenUrl = recordingUrl.trim();
 
 export const release = {
   title: "Любов, любов",
-  transliteration: "Lyubov, Lyubov",
+  transliteration: "Lubov, Lubov",
   listenUrl,
   musicVideoUrl: "https://www.youtube.com/watch?v=5sCjwZQQ17M",
   premiereAt: Date.parse("2026-12-06T12:00:00+02:00"),
   announcement: "Out 6 December at noon EET",
-  video: "/release/lyubov-lyubov-teaser.mp4",
+  video: "/release/lubov-lubov-teaser.mp4",
   originalPost: "https://www.instagram.com/p/DgNuhXFI76B/",
 } as const;
 
