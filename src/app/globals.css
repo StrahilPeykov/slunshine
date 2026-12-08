@@ -169,7 +169,8 @@ p, h1, h2, figure { margin: 0; }
     repeating-radial-gradient(circle, transparent 0 1.5px, rgb(30 36 61 / 15%) 2px, transparent 2.8px),
     conic-gradient(from 16deg, #53617b, #b0b9d0 12%, #e6e2f5 17%, #bba5cf 23%, #758097 32%, #545f77 43%, #c2d8dc 52%, #e3ddeb 59%, #a79db9 68%, #606d85 80%, #d6c9e2 92%, #53617b);
   mask-image: radial-gradient(circle, transparent 0 11%, black 12%);
-  transform: translateY(-50%) rotate(-14deg);
+  translate: 0 -50%;
+  transform: rotate(-14deg);
   transition: transform .45s ease-out;
 }
 .teaser-link:is(:active, :focus-visible) > span:last-child { text-decoration-color: currentColor; }
@@ -287,14 +288,32 @@ footer:target .email { text-decoration: underline; text-decoration-color: #817b9
   .latin-title { font-size: 1.25rem; }
   .release-cue { margin-top: .75rem; }
 }
+@media (max-width: 650px), (pointer: coarse) and (orientation: landscape) and (max-height: 500px) {
+  .release-cue:has(.watch-link) {
+    padding-left: 0;
+    text-align: center;
+  }
+  .release-cue:has(.watch-link) .teaser-link {
+    display: flex;
+    justify-content: center;
+    gap: .75rem;
+    min-height: 3.25rem;
+  }
+  .release-cue:has(.watch-link) .mini-disc {
+    position: static;
+    width: 2.75rem;
+    translate: none;
+  }
+  .release-cue:has(.watch-link) .teaser-link > svg { display: none; }
+}
 @media (prefers-reduced-motion: no-preference) {
   .song-lettering[data-ready] { --pass: silver-pass 2.2s .3s ease-in-out; }
-  .teaser-link:focus-visible .mini-disc { transform: translateY(-50%) rotate(16deg); }
+  .teaser-link:focus-visible .mini-disc { transform: rotate(16deg); }
   .poster-content:has(.teaser-link:focus-visible) .song-lettering[data-ready] {
     --return-pass: silver-pass 1.3s reverse ease-in-out;
   }
   @media (hover: hover) {
-    .teaser-link:hover .mini-disc { transform: translateY(-50%) rotate(16deg); }
+    .teaser-link:hover .mini-disc { transform: rotate(16deg); }
     .poster-content:has(.teaser-link:hover) .song-lettering[data-ready] {
       --return-pass: silver-pass 1.3s reverse ease-in-out;
     }
